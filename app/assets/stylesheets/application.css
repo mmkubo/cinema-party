@@ -10,7 +10,6 @@
  */
 
  body {
-  background-image: asset-url("hoge.jpg");
   color: var(--cinema-text);
 
 }
