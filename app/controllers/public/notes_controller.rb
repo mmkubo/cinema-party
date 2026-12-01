@@ -1,4 +1,6 @@
 class Public::NotesController < Public::ApplicationController
+  allow_unauthenticated_access only: :show
+  
   before_action :set_note, only: [:show, :edit, :update, :destroy]
   before_action :authorize_note_owner, only: [:edit, :update, :destroy]
 

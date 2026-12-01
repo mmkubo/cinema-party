@@ -22,6 +22,6 @@ class Public::SessionsController < Public::ApplicationController
 
   def destroy
     terminate_session
-    redirect_to new_session_path
+    redirect_to root_path
   end
 end

@@ -18,7 +18,9 @@
           </h1>
 
           <div class="d-flex align-items-center gap-3 mb-4">
-            <span class="fw-bold"><%= @note.user.name %></span>
+            <%= link_to @note.user.name, user_path(@note.user),
+                class: "fw-bold text-dark text-decoration-none",
+                data: { turbo_frame: "_top" } %>
             <span class="small"><%= @note.created_at.strftime("%Y.%m.%d") %></span>
           </div>
 
@@ -26,7 +28,7 @@
             <%= simple_format(@note.body) %>
           </div>
 
-          <% if @note.user == Current.user %>
+          <% if authenticated_user? && @note.user == Current.user %>
             <div class="d-flex gap-3">
               <%= link_to "EDIT",edit_note_path(@note),
                   class: "btn btn-outline-dark rounded-0 px-4" %>
@@ -34,7 +36,8 @@
               <%= button_to "DELETE",
                   note_path(@note),
                   method: :delete,
-                  data: { turbo_confirm: "このNoteを削除しますか？" },
+                  data: { turbo_confirm: "このNoteを削除しますか？",
+                          turbo_frame: "_top" },
                   class: "btn btn-outline-dark rounded-0 px-4" %>
             </div>
           <% end %>

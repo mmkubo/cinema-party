@@ -1,5 +1,6 @@
 class Public::UsersController < Public::ApplicationController
   before_action :set_user, only: [:show]
+  before_action :ensure_own_user, only: [:edit, :update, :withdraw]
 
   def mypage
     @user = Current.user
@@ -18,7 +19,7 @@ class Public::UsersController < Public::ApplicationController
     @user = Current.user
 
     if @user.update(user_params)
-      redirect_to user_path(@user), notice: "プロフィールを更新しました。"
+      redirect_to mypage_path, notice: "プロフィールを更新しました。"
     else
       render :edit, status: :unprocessable_entity
     end
@@ -38,5 +39,9 @@ class Public::UsersController < Public::ApplicationController
 
   def user_params
     params.require(:user).permit(:name, :email_address)
+  end
+
+  def ensure_own_user
+    redirect_to mypage_path unless params[:id].to_i == Current.user.id
   end
 end

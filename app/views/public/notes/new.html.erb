@@ -21,8 +21,11 @@
             <p class="fw-bold mb-2">入力内容を確認してください</p>
 
             <ul class="mb-0">
-              <% @note.errors.full_messages.each do |message| %>
-                <li><%= message %></li>
+              <% if @note.errors[:title].any? %>
+                <li>タイトルを入力してください</li>
+              <% end %>
+              <% if @note.errors[:body].any? %>
+                <li>本文を入力してください</li>
               <% end %>
             </ul>
           </div>

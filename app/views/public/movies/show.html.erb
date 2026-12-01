@@ -101,6 +101,12 @@
         <% if authenticated_user? %>
           <%= link_to "WRITE NOTE",new_movie_note_path(@movie),
               class: "btn btn-outline-dark rounded-0" %>
+        <% else %>
+          <div class="d-flex align-items-center gap-3">
+            <span class="small">Noteを書くにはログインが必要です。</span>
+            <%= link_to "LOG IN", new_session_path,
+                class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
+          </div>
         <% end %>
       </div>
 

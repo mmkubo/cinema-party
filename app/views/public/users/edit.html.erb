@@ -13,6 +13,20 @@
         </h1>
 
         <%= form_with model: @user do |f| %>
+          <% if @user.errors.any? %>
+            <div class="mb-4">
+              <p class="fw-bold mb-2">入力内容を確認してください</p>
+              <ul class="mb-0">
+                <% if @user.errors[:name].any? %>
+                  <li>ユーザー名を入力してください</li>
+                <% end %>
+
+                <% if @user.errors[:email_address].any? %>
+                  <li>メールアドレスを確認してください</li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
 
           <div class="mb-4">
             <%= f.label :name, "USER NAME",class: "form-label small fw-bold" %>
@@ -41,9 +55,16 @@
               class: "btn btn-outline-dark rounded-0 px-4" %>
           
           <p class="small mt-3 mb-0">
-            退会すると、このアカウントは利用できなくなります。<br>
-            退会後も、Shout・Note・Q&Aなどの投稿データは残ります。<br>
-            投稿データの削除をご希望の場合は、別途削除申請が必要です。
+            <p class="small mt-3 mb-0">
+              退会すると、このアカウントは利用できなくなります。<br>
+              退会後も、Shout・Noteの投稿データは残ります。<br>
+              削除したい投稿がある場合は、退会前に削除してください。
+            </p>
+            <%# Q&A・削除申請実装後はこちらに変更予定
+              退会すると、このアカウントは利用できなくなります。<br>
+              退会後も、Shout・Note・Q&Aなどの投稿データは残ります。<br>
+              投稿データの削除をご希望の場合は、別途削除申請が必要です。
+            %>
           </p>
         </div>
 
