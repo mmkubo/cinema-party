@@ -36,3 +36,69 @@ movies.each do |movie|
     m.plot_summary = movie[:plot_summary]
   end
 end
+
+# テスト用ユーザー
+seed_password = ENV.fetch("SEED_USER_PASSWORD")
+
+user_a = User.find_or_create_by!(email_address: "cinema-user-a@example.com") do |user|
+  user.name = "Cinema User A"
+  user.password = seed_password
+  user.password_confirmation = seed_password
+  user.is_active = true
+end
+
+user_b = User.find_or_create_by!(email_address: "cinema-user-b@example.com") do |user|
+  user.name = "Cinema User B"
+  user.password = seed_password
+  user.password_confirmation = seed_password
+  user.is_active = true
+end
+
+inactive_user = User.find_or_create_by!(email_address: "cinema-inactive@example.com") do |user|
+  user.name = "Inactive User"
+  user.password = seed_password
+  user.password_confirmation = seed_password
+  user.is_active = false
+end
+
+
+# 投稿テストで使用する映画
+test_movie = Movie.find_by!(title: "テスト映画")
+
+
+# Note
+Note.find_or_create_by!(
+  user: user_a,
+  movie: test_movie,
+  title: "静かな余韻が残る映画"
+) do |note|
+  note.body = "観終わったあとも、しばらく考え続けたくなる作品でした。"
+end
+
+Note.find_or_create_by!(
+  user: user_b,
+  movie: test_movie,
+  title: "もう一度観たい"
+) do |note|
+  note.body = "細かい部分まで見直したくなる映画でした。"
+end
+
+
+# Shout
+Shout.find_or_create_by!(
+  user: user_a,
+  movie: test_movie,
+  body: "ラストが忘れられない。"
+)
+
+Shout.find_or_create_by!(
+  user: user_a,
+  movie: test_movie,
+  body: "静かなのにずっと緊張感がある。"
+)
+
+Shout.find_or_create_by!(
+  user: user_b,
+  movie: test_movie,
+  body: "これはもう一回観たい。"
+)
