@@ -20,7 +20,6 @@ class Public::NotesController < Public::ApplicationController
   end
 
   def show
-    @movie = @note.movie
   end
 
   def edit
@@ -35,16 +34,16 @@ class Public::NotesController < Public::ApplicationController
   end
 
   def destroy
-    movie = @note.movie
     @note.destroy
 
-    redirect_to movie_path(movie)
+    redirect_to movie_path(@movie)
   end
 
   private
 
   def set_note
     @note = Note.find(params[:id])
+    @movie = @note.movie
   end
 
   def authorize_note_owner
