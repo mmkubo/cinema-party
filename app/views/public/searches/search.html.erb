@@ -1,0 +1,98 @@
+<% set_breadcrumbs ["HOME", root_path], ["SEARCH", nil] %>
+
+<section class="w-100 py-5" style="background-color: var(--cinema-bg);">
+  <div class="container">
+
+    <p class="small mb-2">SEARCH</p>
+
+    <h1 class="fw-bold mb-5" style="color: var(--cinema-accent);">
+      SEARCH
+    </h1>
+
+    <%= form_with url: search_path, method: :get, local: true do |f| %>
+      <div class="row g-3 align-items-end mb-5">
+
+        <div class="col-12 col-md-3">
+          <%= f.label :search_type, "SEARCH FOR",
+              class: "form-label small fw-bold" %>
+
+          <%= f.select :search_type,
+              [["NOTE", "note"], ["USER", "user"]],
+              { selected: @search_type },
+              class: "form-select rounded-0 border-dark py-3" %>
+        </div>
+
+        <div class="col-12 col-md-7">
+          <%= f.label :keyword, "KEYWORD",
+              class: "form-label small fw-bold" %>
+
+          <%= f.text_field :keyword,
+              value: @keyword,
+              class: "form-control rounded-0 border-dark py-3",
+              placeholder: "キーワードを入力" %>
+        </div>
+
+        <div class="col-12 col-md-2">
+          <%= f.submit "SEARCH",
+              class: "btn w-100 rounded-0 border-dark py-3",
+              style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
+        </div>
+
+      </div>
+    <% end %>
+
+    <% if @keyword.present? %>
+
+      <% if @search_type == "user" %>
+
+        <h2 class="fs-4 fw-bold border-bottom border-dark pb-3 mb-0">
+          USER RESULTS
+        </h2>
+
+        <% if @users.any? %>
+          <% @users.each do |user| %>
+            <div class="border-bottom border-dark py-3">
+              <%= link_to user.name, user_path(user),
+                  class: "fw-bold text-dark text-decoration-none" %>
+            </div>
+          <% end %>
+        <% else %>
+          <p class="py-4">該当するユーザーはいません。</p>
+        <% end %>
+
+      <% else %>
+
+        <h2 class="fs-4 fw-bold border-bottom border-dark pb-3 mb-0">
+          NOTE RESULTS
+        </h2>
+
+        <% if @notes.any? %>
+          <% @notes.each do |note| %>
+            <div class="border-bottom border-dark py-3">
+
+              <p class="small mb-1"><%= note.movie.title %></p>
+
+              <%= link_to note.title, note_path(note),
+                  class: "fw-bold fs-5 text-dark text-decoration-none" %>
+
+              <div class="small mt-2">
+                <span><%= note.user.name %></span>
+                <span class="ms-3"><%= note.created_at.strftime("%Y.%m.%d") %></span>
+              </div>
+
+              <p class="mb-0 mt-2">
+                <%= truncate(note.body, length: 80) %>
+              </p>
+
+            </div>
+          <% end %>
+        <% else %>
+          <p class="py-4">該当するNoteはありません。</p>
+        <% end %>
+
+      <% end %>
+
+    <% end %>
+
+  </div>
+</section>

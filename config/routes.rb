@@ -4,6 +4,9 @@ Rails.application.routes.draw do
     root to: "homes#top"
     get "mypage", to: "users#mypage", as: :mypage
 
+    # 投稿・ユーザー検索
+    get "search", to: "searches#search", as: :search
+
     # 新規登録
     get "users/sign_up", to: "registrations#new", as: :new_registration
     post "users", to: "registrations#create", as: :registration

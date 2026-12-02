@@ -43,6 +43,11 @@
   color: var(--cinema-accent);
 }
 
+/* Humbergur */
+
+.offcanvas-backdrop.show {
+  opacity: 0.25;
+}
 
 /* Top */
 
