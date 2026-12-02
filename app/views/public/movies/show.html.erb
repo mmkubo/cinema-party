@@ -55,8 +55,9 @@
         <% else %>
           <div class="d-flex align-items-center gap-4 py-4">
             <p class="mb-0">投稿にはログインが必要です。</p>
-            <%= link_to "LOG IN",new_session_path,
-                class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
+            <%= link_to "LOG IN",
+              new_session_path(return_to: movie_path(@movie)),
+              class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
           </div>
         <% end %>
 
@@ -104,8 +105,9 @@
         <% else %>
           <div class="d-flex align-items-center gap-3">
             <span class="small">Noteを書くにはログインが必要です。</span>
-            <%= link_to "LOG IN", new_session_path,
-                class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
+            <%= link_to "LOG IN",
+              new_session_path(return_to: movie_path(@movie)),
+              class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
           </div>
         <% end %>
       </div>

@@ -4,6 +4,9 @@ class Public::SessionsController < Public::ApplicationController
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_url, alert: "Try again later." }
 
   def new
+    if params[:return_to].present? && (return_to = url_from(params[:return_to]))
+      session[:return_to_after_authenticating] = return_to
+    end
   end
 
   def create
