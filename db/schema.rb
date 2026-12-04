@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_27_020039) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_04_020452) do
   create_table "movies", force: :cascade do |t|
     t.string "title", null: false
     t.text "plot_summary", null: false
@@ -19,6 +19,16 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_27_020039) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["title"], name: "index_movies_on_title"
+  end
+
+  create_table "note_comments", force: :cascade do |t|
+    t.integer "note_id", null: false
+    t.integer "user_id", null: false
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["note_id"], name: "index_note_comments_on_note_id"
+    t.index ["user_id"], name: "index_note_comments_on_user_id"
   end
 
   create_table "notes", force: :cascade do |t|
@@ -61,6 +71,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_27_020039) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "note_comments", "notes"
+  add_foreign_key "note_comments", "users"
   add_foreign_key "notes", "movies"
   add_foreign_key "notes", "users"
   add_foreign_key "sessions", "users"
