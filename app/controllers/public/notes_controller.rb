@@ -22,6 +22,8 @@ class Public::NotesController < Public::ApplicationController
   end
 
   def show
+    @note_comments = @note.note_comments.includes(:user).order(created_at: :asc)
+    @note_comment = @note.note_comments.new if authenticated_user?
   end
 
   def edit
