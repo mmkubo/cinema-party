@@ -38,6 +38,15 @@ Rails.application.routes.draw do
         patch :withdraw
       end
     end
+
+    # 映画Q&A
+    resources :questions, only: [:index, :show, :new, :create] do
+      member do
+        patch :resolve
+      end
+
+      resources :answers, only: [:create, :destroy]
+    end
   end
 
   # 管理者側
