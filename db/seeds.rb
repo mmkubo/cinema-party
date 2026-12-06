@@ -102,3 +102,8 @@ Shout.find_or_create_by!(
   movie: test_movie,
   body: "これはもう一回観たい。"
 )
+
+# 管理者テストデータ
+admin = Admin.find_or_initialize_by(email_address: "admin@example.com")
+admin.password = ENV.fetch("ADMIN_PASSWORD")
+admin.save!
