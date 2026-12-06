@@ -1,0 +1,95 @@
+<% set_breadcrumbs ["HOME", root_path], ["Q&A", questions_path], ["NEW", nil] %>
+
+<section class="w-100 py-5" style="background-color: var(--cinema-bg);">
+  <div class="container">
+
+    <div class="row">
+      <div class="col-12 col-lg-7">
+
+        <p class="small mb-2">MOVIE Q&A</p>
+
+        <h1 class="fw-bold mb-5" style="color: var(--cinema-accent);">
+          ASK QUESTION
+        </h1>
+
+        <% if @question.errors.any? %>
+          <div class="border border-dark p-3 mb-4">
+            <p class="fw-bold mb-2">入力内容を確認してください</p>
+
+            <ul class="mb-0">
+              <% if @question.errors[:title].any? %>
+                <li>タイトルを入力してください</li>
+              <% end %>
+
+              <% if @question.errors[:body].any? %>
+                <li>内容を入力してください</li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <%= form_with model: @question do |f| %>
+
+          <div class="mb-4">
+            <p class="form-label small fw-bold">TYPE</p>
+
+            <div class="d-flex gap-4">
+
+              <div class="form-check">
+                <%= f.radio_button :question_type, "title_search",
+                    class: "form-check-input",
+                    checked: @question.question_type != "recommendation" %>
+                <%= f.label :question_type_title_search,
+                    "タイトル探し",
+                    class: "form-check-label" %>
+              </div>
+
+              <div class="form-check">
+                <%= f.radio_button :question_type, "recommendation",
+                    class: "form-check-input" %>
+                <%= f.label :question_type_recommendation,
+                    "おすすめ募集",
+                    class: "form-check-label" %>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :title, "TITLE",
+                class: "form-label small fw-bold" %>
+
+            <%= f.text_field :title,
+                class: "form-control rounded-0 border-dark py-3",
+                placeholder: "探している映画について" %>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :body, "DETAIL",
+                class: "form-label small fw-bold" %>
+
+            <%= f.text_area :body,
+                rows: 8,
+                class: "form-control rounded-0 border-dark py-3",
+                placeholder: "覚えている情報や、好きな作品・探している映画の条件などを書いてください" %>
+          </div>
+
+          <div class="form-check mb-5">
+            <%= f.check_box :urgent,
+                class: "form-check-input border-dark rounded-0" %>
+
+            <%= f.label :urgent, "急募",
+                class: "form-check-label fw-bold" %>
+          </div>
+
+          <%= f.submit "POST QUESTION",
+              class: "btn rounded-0 border-dark px-5 py-2",
+              style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
+
+        <% end %>
+
+      </div>
+    </div>
+
+  </div>
+</section>

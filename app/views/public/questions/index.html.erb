@@ -1,0 +1,92 @@
+<% set_breadcrumbs ["HOME", root_path], ["Q&A", nil] %>
+
+<section class="w-100 py-5" style="background-color: var(--cinema-bg);">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-end mb-5">
+      <div>
+        <p class="small mb-2">MOVIE Q&A</p>
+        <h1 class="fw-bold mb-0" style="color: var(--cinema-accent);">
+          映画Q&A
+        </h1>
+      </div>
+
+      <%= link_to "ASK QUESTION",
+        new_question_path,
+        class: "btn btn-outline-dark rounded-0 px-4" %>
+          
+    </div>
+
+    <h2 class="fs-4 fw-bold border-bottom border-dark pb-3 mb-0">
+      回答受付中
+    </h2>
+
+    <% if @questions.any? %>
+      <% @questions.each do |question| %>
+        <div class="border-bottom border-dark py-4">
+
+          <div class="d-flex align-items-center gap-3 mb-2">
+
+            <span class="small fw-bold">
+              <%= question.question_type == 
+                  "title_search" ? "タイトル探し" : "おすすめ募集" %>
+            </span>
+
+            <% if question.urgent? %>
+              <span class="badge text-bg-danger rounded-0">急募</span>
+            <% end %>
+
+            <span class="small">回答受付中</span>
+
+          </div>
+
+          <%= link_to question.title,
+              question_path(question),
+              class: "fw-bold fs-5 text-dark text-decoration-none" %>
+
+          <div class="small mt-2">
+            <span><%= question.user.name %></span>
+            <span class="ms-3"><%= question.created_at.strftime("%Y.%m.%d") %></span>
+          </div>
+
+          <p class="mb-0 mt-3">
+            <%= truncate(question.body, length: 100) %>
+          </p>
+
+        </div>
+      <% end %>
+    <% else %>
+      <p class="py-4">回答受付中のQ&Aはありません。</p>
+    <% end %>
+
+    <h2 class="fs-4 fw-bold border-bottom border-dark pb-3 mt-5 mb-0">
+      解決済み
+    </h2>
+
+    <% if @resolved_questions.any? %>
+      <% @resolved_questions.each do |question| %>
+        <div class="border-bottom border-dark py-4">
+
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <span class="small fw-bold">
+              <%= question.question_type == 
+                  "title_search" ? "タイトル探し" : "おすすめ募集" %>
+            </span>
+
+            <span class="small">解決済み</span>
+          </div>
+
+          <div class="mt-2">
+            <%= link_to question.title,
+                question_path(question),
+                class: "fw-bold fs-5 text-dark text-decoration-none" %>
+          </div>
+
+        </div>
+      <% end %>
+    <% else %>
+      <p class="py-4">解決済みのQ&Aはありません。</p>
+    <% end %>
+
+  </div>
+</section>
