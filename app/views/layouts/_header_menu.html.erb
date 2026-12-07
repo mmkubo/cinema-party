@@ -5,7 +5,7 @@
 
   <div class="offcanvas-header border-bottom border-dark">
     <h2 class="offcanvas-title fs-5 fw-bold" id="searchMenuLabel">
-      SEARCH
+      MENU
     </h2>
 
     <button type="button"
@@ -16,16 +16,48 @@
 
   <div class="offcanvas-body">
 
-    <%= link_to search_path(search_type: "note"),
-        class: "d-flex gap-3 py-4 border-bottom border-dark text-dark text-decoration-none" do %>
-      <span class="small">01</span>
-      <span class="fw-bold">NOTE SEARCH</span>
-    <% end %>
+    <div class="d-lg-none pb-4 border-bottom border-dark">
+      <p class="small fw-bold mb-2">MOVIE SEARCH</p>
+      <%= render "layouts/movie_search_form" %>
+    </div>
 
-    <%= link_to search_path(search_type: "user"),
-        class: "d-flex gap-3 py-4 border-bottom border-dark text-dark text-decoration-none" do %>
-      <span class="small">02</span>
-      <span class="fw-bold">USER SEARCH</span>
+    <% if authenticated_user? %>
+
+      <div class="d-lg-none">
+        <%= link_to "MY PAGE",
+            mypage_path,
+            class: "d-block py-4 border-bottom border-dark fw-bold text-dark text-decoration-none" %>
+
+        <%= link_to "LOG OUT",
+            destroy_session_path,
+            data: { turbo_method: :delete },
+            class: "d-block py-4 border-bottom border-dark fw-bold text-dark text-decoration-none" %>
+      </div>
+
+      <%= link_to search_path(search_type: "note"),
+          class: "d-flex gap-3 py-4 border-bottom border-dark text-dark text-decoration-none" do %>
+        <span class="small">01</span>
+        <span class="fw-bold">NOTE SEARCH</span>
+      <% end %>
+
+      <%= link_to search_path(search_type: "user"),
+          class: "d-flex gap-3 py-4 border-bottom border-dark text-dark text-decoration-none" do %>
+        <span class="small">02</span>
+        <span class="fw-bold">USER SEARCH</span>
+      <% end %>
+
+    <% else %>
+
+      <div class="d-lg-none">
+        <%= link_to "LOG IN",
+            new_session_path,
+            class: "d-block py-4 border-bottom border-dark fw-bold text-dark text-decoration-none" %>
+
+        <%= link_to "SIGN UP",
+            new_registration_path,
+            class: "d-block py-4 border-bottom border-dark fw-bold text-dark text-decoration-none" %>
+      </div>
+
     <% end %>
 
   </div>
