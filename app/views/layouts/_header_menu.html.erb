@@ -1,0 +1,32 @@
+<div class="offcanvas offcanvas-end"
+    tabindex="-1"
+    id="searchMenu"
+    aria-labelledby="searchMenuLabel">
+
+  <div class="offcanvas-header border-bottom border-dark">
+    <h2 class="offcanvas-title fs-5 fw-bold" id="searchMenuLabel">
+      SEARCH
+    </h2>
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="閉じる"></button>
+  </div>
+
+  <div class="offcanvas-body">
+
+    <%= link_to search_path(search_type: "note"),
+        class: "d-flex gap-3 py-4 border-bottom border-dark text-dark text-decoration-none" do %>
+      <span class="small">01</span>
+      <span class="fw-bold">NOTE SEARCH</span>
+    <% end %>
+
+    <%= link_to search_path(search_type: "user"),
+        class: "d-flex gap-3 py-4 border-bottom border-dark text-dark text-decoration-none" do %>
+      <span class="small">02</span>
+      <span class="fw-bold">USER SEARCH</span>
+    <% end %>
+
+  </div>
+</div>
