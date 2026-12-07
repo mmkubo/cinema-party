@@ -1,0 +1,15 @@
+<%= form_with url: search_movies_path,
+    method: :get,
+    class: "d-flex align-items-center border border-dark rounded-pill px-3 w-100",
+    style: "background-color: var(--cinema-light);" do |form| %>
+
+  <%= image_tag "search.svg", width: 18, class: "me-2" %>
+
+  <%= form.text_field :keyword,
+      value: params[:keyword],
+      class: "form-control border-0 bg-transparent shadow-none p-1",
+      style: "font-size: 14px;",
+      placeholder: "映画を検索する..." %>
+
+  <%= form.submit "検索", class: "visually-hidden" %>
+<% end %>
