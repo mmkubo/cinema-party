@@ -1,0 +1,77 @@
+<div>
+
+  <p class="small fw-bold mb-4">ASK QUESTION</p>
+
+  <% if question.errors.any? %>
+    <div class="mb-4">
+      <p class="fw-bold mb-2">入力内容を確認してください</p>
+
+      <ul class="mb-0">
+        <% if question.errors[:title].any? %>
+          <li>タイトルを入力してください</li>
+        <% end %>
+
+        <% if question.errors[:body].any? %>
+          <li>内容を入力してください</li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: question do |f| %>
+
+    <div class="d-flex flex-wrap align-items-center gap-4 mb-3">
+      <div class="d-flex gap-3">
+
+        <div class="form-check">
+          <%= f.radio_button :question_type, "title_search",
+              class: "form-check-input",
+              checked: question.question_type != "recommendation" %>
+
+          <%= f.label :question_type_title_search,
+              "タイトル探し",
+              class: "form-check-label" %>
+        </div>
+
+        <div class="form-check">
+          <%= f.radio_button :question_type, "recommendation",
+              class: "form-check-input" %>
+
+          <%= f.label :question_type_recommendation,
+              "おすすめ募集",
+              class: "form-check-label" %>
+        </div>
+
+      </div>
+
+      <div class="form-check">
+        <%= f.check_box :urgent,
+            class: "form-check-input border-dark rounded-0" %>
+
+        <%= f.label :urgent, "急募",
+            class: "form-check-label fw-bold" %>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <%= f.text_field :title,
+          class: "form-control rounded-0 border-dark",
+          placeholder: "質問のタイトル" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.text_area :body,
+          rows: 4,
+          class: "form-control rounded-0 border-dark",
+          placeholder: "覚えている情報や、好きな作品・探している映画の条件などを書いてください" %>
+    </div>
+
+    <div class="text-end">
+      <%= f.submit "POST QUESTION",
+          class: "btn rounded-0 border-dark px-4",
+          style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
+    </div>
+
+  <% end %>
+
+</div>

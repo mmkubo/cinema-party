@@ -40,7 +40,7 @@ Rails.application.routes.draw do
     end
 
     # 映画Q&A
-    resources :questions, only: [:index, :show, :new, :create] do
+    resources :questions, only: [:index, :show, :create] do
       member do
         patch :resolve
       end
