@@ -3,142 +3,76 @@
 <section class="w-100 py-5" style="background-color: var(--cinema-bg);">
   <div class="container">
 
-    <div class="row g-5">
+    <div class="mx-auto" style="max-width: 1200px;">
 
-      <div class="col-12 col-lg-5">
+      <!-- 映画情報 -->
+      <%= render "movie_info", movie: @movie %>
 
-        <p class="small mb-2">MOVIE</p>
-        <h1 class="display-4 fw-bold mb-5" style="color: var(--cinema-accent);">
-          <%= @movie.title %>
-        </h1>
+      <!-- SHOUT / NOTE -->
+      <div class="movie-community mt-4">
 
-        <div class="border-top border-dark">
-          <div class="d-flex justify-content-between border-bottom border-dark py-3">
-            <span>RELEASE</span>
-            <span><%= @movie.release_date %></span>
+        <ul class="nav movie-tabs mb-4" id="movieTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="shout-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#shout-pane"
+              type="button"
+              role="tab"
+              aria-controls="shout-pane"
+              aria-selected="true">
+              SHOUT
+            </button>
+          </li>
+
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="note-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#note-pane"
+              type="button"
+              role="tab"
+              aria-controls="note-pane"
+              aria-selected="false">
+              NOTE
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="movieTabsContent">
+
+          <div
+            class="tab-pane fade show active"
+            id="shout-pane"
+            role="tabpanel"
+            aria-labelledby="shout-tab"
+            tabindex="0">
+
+            <%= render "shouts",
+                movie: @movie,
+                shout: @shout,
+                shouts: @shouts %>
+
           </div>
-          <div class="d-flex justify-content-between border-bottom border-dark py-3">
-            <span>DIRECTOR</span>
-            <span><%= @movie.director %></span>
+
+          <div
+            class="tab-pane fade"
+            id="note-pane"
+            role="tabpanel"
+            aria-labelledby="note-tab"
+            tabindex="0">
+
+            <%= render "notes",
+                movie: @movie,
+                notes: @notes %>
+
           </div>
-        </div>
-
-        <div class="mt-5">
-          <h2 class="fs-6 fw-bold mb-3">PLOT</h2>
-          <p class="lh-lg"><%= @movie.plot_summary %></p>
-        </div>
-      
-      </div>
-
-      <div class="col-12 col-lg-7">
-
-        <div class=
-          "d-flex justify-content-between align-items-end border-bottom border-dark pb-3">
-
-          <h2 class="display-6 fw-bold mb-0">Shout</h2>
-          <span class="small"><%= @shouts.count %> SHOUTS </span>
-        
-        </div>
-
-        <% if authenticated_user? %>
-
-          <%= form_with model: [@movie, @shout], class: "my-4" do |f| %>
-            <%= f.text_area :body, class: "form-control rounded-0 border-dark",
-                rows: 3, placeholder: "この映画について叫ぶ", required: true %>
-
-            <div class="d-flex justify-content-end mt-2">
-              <%= f.submit "Shout", class: "btn rounded-0 border-dark px-4",
-                  style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
-            </div>
-          <% end %>
-
-        <% else %>
-          <div class="d-flex align-items-center gap-4 py-4">
-            <p class="mb-0">投稿にはログインが必要です。</p>
-            <%= link_to "LOG IN",
-              new_session_path(return_to: movie_path(@movie)),
-              class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
-          </div>
-        <% end %>
-
-        <div class="border-top border-dark">
-
-          <% @shouts.each do |shout| %>
-            <div class="border-bottom border-dark py-2">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-
-                <div class="d-flex align-items-center gap-3">
-                  <%= link_to shout.user.name,user_path(shout.user),
-                      class: "fw-bold text-dark text-decoration-none" %>
-                  <span class="small">
-                    <%= time_ago_in_words(shout.created_at).sub("about ", "") %> ago
-                  </span>
-                </div>
-
-                <% if Current.user == shout.user %>
-                  <%= button_to "削除",
-                      shout_path(shout),
-                      method: :delete,
-                      data: { turbo_confirm: "削除しますか？" },
-                      class: "btn btn-sm btn-outline-dark rounded-0" %>
-                <% end %>
-              </div>
-              
-              <p class="mb-0 ms-2"><%= shout.body %></p>
-            </div>
-          <% end %>
 
         </div>
 
       </div>
-
-    </div>
-
-    <div class="border-top border-dark pt-4 mt-5">
-
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold mb-0">Note</h2>
-
-        <% if authenticated_user? %>
-          <%= link_to "WRITE NOTE",new_movie_note_path(@movie),
-              class: "btn btn-outline-dark rounded-0" %>
-        <% else %>
-          <div class="d-flex align-items-center gap-3">
-            <span class="small">Noteを書くにはログインが必要です。</span>
-            <%= link_to "LOG IN",
-              new_session_path(return_to: movie_path(@movie)),
-              class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
-          </div>
-        <% end %>
-      </div>
-
-      <% if @notes.any? %>
-
-        <% @notes.each do |note| %>
-          <div class="border-bottom border-dark py-3">
-
-            <div class="d-flex align-items-baseline flex-wrap mb-2">
-
-              <%= link_to note.title,note_path(note),
-                  class: "fw-bold fs-5 text-dark text-decoration-none" %>
-
-              <div class="d-flex gap-3 small ms-4">
-                <span><%= note.user.name %></span>
-                <span><%= note.created_at.strftime("%Y.%m.%d") %></span>
-              </div>
-
-            </div>
-
-            <p class="mb-0 mt-2 ms-2">
-              <%= "　#{truncate(note.body, length: 60)}" %>
-            </p>
-
-          </div>
-        <% end %>
-
-      <% else %>
-        <p>まだNoteはありません。</p>
-      <% end %>
 
     </div>
 

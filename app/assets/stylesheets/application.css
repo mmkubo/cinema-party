@@ -28,17 +28,14 @@
   font-weight: 700;
   letter-spacing: 1px;
 }
-
 .site-logo:hover {
   color: var(--cinema-accent);
 }
-
 .site-nav-link {
   color: var(--cinema-text);
   font-size: 15px;
   letter-spacing: 1px;
 }
-
 .site-nav-link:hover {
   color: var(--cinema-accent);
 }
@@ -49,55 +46,6 @@
   opacity: 0.25;
 }
 
-/* Top */
-
-.top-visual {
-  width: 100%;
-  background-color: var(--cinema-bg);
-  padding: 140px 0 45px;
-}
-
-.top-title {
-  color: var(--cinema-accent);
-  font-size: 136px;
-  line-height: 0.82;
-  letter-spacing: 3px;
-}
-
-.top-title-spacer {
-  visibility: hidden;
-}
-
-.top-catch {
-  font-size: 20px;
-  letter-spacing: 4px;
-}
-
-.top-search {
-  max-width: 520px;
-}
-
-.top-search .form-control::placeholder {
-  color: #777;
-}
-
-.top-search .form-control:focus {
-  background-color: var(--cinema-light);
-  border-color: var(--cinema-text);
-  box-shadow: none;
-}
-
-.top-search .btn {
-  background-color: var(--cinema-accent);
-  color: var(--cinema-light);
-}
-
-.top-search .btn:hover {
-  background-color: var(--cinema-text);
-  color: var(--cinema-light);
-}
-
-
 /* Footer */
 
 .site-footer {
@@ -105,16 +53,69 @@
   letter-spacing: 1px;
 }
 
-/* フォーム */
+/* Top */
 
-.form-control {
-  background-color: var(--cinema-light);
-  color: var(--cinema-text);
+.top-visual {
+  width: 100%;
+  background-color: var(--cinema-bg);
+  padding: 140px 0 45px;
 }
-.form-control:focus {
+.top-title {
+  color: var(--cinema-accent);
+  font-size: 136px;
+  line-height: 0.82;
+  letter-spacing: 3px;
+}
+.top-title-spacer {
+  visibility: hidden;
+}
+.top-catch {
+  font-size: 20px;
+  letter-spacing: 4px;
+}
+.top-search {
+  max-width: 520px;
+}
+.top-search .form-control::placeholder {
+  color: #777;
+}
+.top-search .form-control:focus {
   background-color: var(--cinema-light);
   border-color: var(--cinema-text);
   box-shadow: none;
+}
+.top-search .btn {
+  background-color: var(--cinema-accent);
+  color: var(--cinema-light);
+}
+.top-search .btn:hover {
+  background-color: var(--cinema-text);
+  color: var(--cinema-light);
+}
+
+/* Movie */
+
+.movie-tabs {
+  gap: 2rem;
+  border-bottom: 1px solid var(--cinema-text);
+}
+.movie-tabs .nav-link {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 0.75rem 0;
+  color: var(--cinema-text);
+  font-weight: 700;
+}
+.movie-tabs .nav-link.active {
+  background: transparent;
+  color: var(--cinema-text);
+  border-bottom-color: var(--cinema-accent);
+}
+.movie-community {
+  background-color: var(--cinema-light);
+  padding: 2rem 2.5rem;
 }
 
 
@@ -165,6 +166,20 @@
   border-color: var(--cinema-accent);
   color: var(--cinema-light);
 }
+
+
+/* フォーム */
+
+.form-control {
+  background-color: var(--cinema-light);
+  color: var(--cinema-text);
+}
+.form-control:focus {
+  background-color: var(--cinema-light);
+  border-color: var(--cinema-text);
+  box-shadow: none;
+}
+
 
 /* Responsive */
 

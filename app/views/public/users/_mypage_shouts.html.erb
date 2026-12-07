@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-between align-items-end mb-4">
+  <div>
+    <h2 class="fs-4 fw-bold mb-1">MY SHOUTS</h2>
+    <span class="small">
+      <%= shouts.count %> <%= shouts.count == 1 ? "SHOUT" : "SHOUTS" %>
+    </span>
+  </div>
+</div>
+
+<% if shouts.any? %>
+
+  <div class="border-top border-dark">
+    <% shouts.each do |shout| %>
+
+      <div class="border-bottom border-dark py-3">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+
+          <div>
+            <%= link_to shout.movie.title,
+                movie_path(shout.movie),
+                class: "small fw-bold text-dark text-decoration-none" %>
+
+            <p class="mb-1 mt-2">
+              <%= shout.body %>
+            </p>
+
+            <span class="small text-secondary">
+              <%= shout.created_at.strftime("%Y.%m.%d") %>
+            </span>
+          </div>
+
+          <%= button_to "削除",
+              shout_path(shout),
+              method: :delete,
+              data: { turbo_confirm: "削除しますか？" },
+              class: "btn btn-sm p-0 border-0 bg-transparent text-decoration-underline" %>
+
+        </div>
+      </div>
+
+    <% end %>
+  </div>
+
+<% else %>
+
+  <p class="mb-0">投稿したShoutはまだありません。</p>
+
+<% end %>

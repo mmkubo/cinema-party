@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-between align-items-end mb-4">
+  <div>
+    <h2 class="fs-4 fw-bold mb-1">MY Q&A</h2>
+    <span class="small">
+      <%= questions.count %> Q&A
+    </span>
+  </div>
+</div>
+
+<% if questions.any? %>
+
+  <div class="border-top border-dark">
+    <% questions.each do |question| %>
+
+      <div class="border-bottom border-dark py-3">
+
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="small fw-bold">
+            <%= question.question_type == "title_search" ? "タイトル探し" : "おすすめ募集" %>
+          </span>
+
+          <% if question.urgent? %>
+            <span class="small" style="color: var(--cinema-accent);">
+              URGENT
+            </span>
+          <% end %>
+
+          <span class="small text-secondary">
+            <%= question.resolved? ? "解決済み" : "受付中" %>
+          </span>
+        </div>
+
+        <%= link_to question.title,
+            question_path(question),
+            class: "fw-bold fs-5 text-dark text-decoration-none" %>
+
+        <p class="small text-secondary mb-0 mt-1">
+          <%= question.created_at.strftime("%Y.%m.%d") %>
+        </p>
+
+      </div>
+
+    <% end %>
+  </div>
+
+<% else %>
+
+  <p class="mb-0">投稿したQ&Aはまだありません。</p>
+
+<% end %>
