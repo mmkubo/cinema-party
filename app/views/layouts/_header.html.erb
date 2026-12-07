@@ -17,6 +17,10 @@
             </div>
           <% end %>
 
+          <%= link_to "MOVIE Q&A",
+              questions_path,
+              class: "site-nav-link text-decoration-none" %>
+
           <% if authenticated_user? %>
             <%= link_to "MY PAGE",
                 mypage_path,

@@ -21,6 +21,12 @@
       <%= render "layouts/movie_search_form" %>
     </div>
 
+    <div class="d-lg-none">
+      <%= link_to "MOVIE Q&A",
+          questions_path,
+          class: "d-block py-4 border-bottom border-dark fw-bold text-dark text-decoration-none" %>
+    </div>
+
     <% if authenticated_user? %>
 
       <div class="d-lg-none">
