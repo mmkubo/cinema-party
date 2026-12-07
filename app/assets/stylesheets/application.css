@@ -28,17 +28,14 @@
   font-weight: 700;
   letter-spacing: 1px;
 }
-
 .site-logo:hover {
   color: var(--cinema-accent);
 }
-
 .site-nav-link {
   color: var(--cinema-text);
   font-size: 15px;
   letter-spacing: 1px;
 }
-
 .site-nav-link:hover {
   color: var(--cinema-accent);
 }
@@ -49,6 +46,13 @@
   opacity: 0.25;
 }
 
+/* Footer */
+
+.site-footer {
+  color: var(--cinema-text);
+  letter-spacing: 1px;
+}
+
 /* Top */
 
 .top-visual {
@@ -56,54 +60,113 @@
   background-color: var(--cinema-bg);
   padding: 140px 0 45px;
 }
-
 .top-title {
   color: var(--cinema-accent);
   font-size: 136px;
   line-height: 0.82;
   letter-spacing: 3px;
 }
-
 .top-title-spacer {
   visibility: hidden;
 }
-
 .top-catch {
   font-size: 20px;
   letter-spacing: 4px;
 }
-
 .top-search {
   max-width: 520px;
 }
-
 .top-search .form-control::placeholder {
   color: #777;
 }
-
 .top-search .form-control:focus {
   background-color: var(--cinema-light);
   border-color: var(--cinema-text);
   box-shadow: none;
 }
-
 .top-search .btn {
   background-color: var(--cinema-accent);
   color: var(--cinema-light);
 }
-
 .top-search .btn:hover {
   background-color: var(--cinema-text);
   color: var(--cinema-light);
 }
 
+/* Movie */
 
-/* Footer */
-
-.site-footer {
-  color: var(--cinema-text);
-  letter-spacing: 1px;
+.movie-tabs {
+  gap: 2rem;
+  border-bottom: 1px solid var(--cinema-text);
 }
+.movie-tabs .nav-link {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 0.75rem 0;
+  color: var(--cinema-text);
+  font-weight: 700;
+}
+.movie-tabs .nav-link.active {
+  background: transparent;
+  color: var(--cinema-text);
+  border-bottom-color: var(--cinema-accent);
+}
+.movie-community {
+  background-color: var(--cinema-light);
+  padding: 2rem 2.5rem;
+}
+
+
+/* QA */
+
+.qa-index-tabs {
+  gap: 0.35rem;
+  margin-bottom: 0;
+  padding-left: 0;
+}
+.qa-index-tabs .nav-link {
+  min-width: 140px;
+  padding: 0.65rem 1.25rem;
+
+  background-color: rgba(247, 244, 238, 0.45);
+  color: var(--cinema-text);
+
+  border: 0;
+  border-radius: 0;
+
+  text-align: center;
+  font-weight: 500;
+}
+.qa-index-tabs .nav-link.active {
+  background-color: var(--cinema-light);
+  color: var(--cinema-text);
+  font-weight: 700;
+}
+.qa-list-panel {
+  background-color: var(--cinema-light);
+  padding: 2rem 2.5rem;
+}
+.qa-question-panel {
+  background-color: var(--cinema-light);
+  padding: 2.5rem;
+}
+.qa-tag {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--cinema-text);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.qa-tag-urgent {
+  background-color: var(--cinema-accent);
+  border-color: var(--cinema-accent);
+  color: var(--cinema-light);
+}
+
 
 /* フォーム */
 
@@ -116,6 +179,7 @@
   border-color: var(--cinema-text);
   box-shadow: none;
 }
+
 
 /* Responsive */
 

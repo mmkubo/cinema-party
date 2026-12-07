@@ -1,0 +1,32 @@
+<article class="py-4 border-bottom border-dark">
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+
+    <div class="d-flex align-items-center gap-2">
+      <span class="small fw-bold">
+        <%= question.question_type == "title_search" ? "タイトル探し" : "おすすめ募集" %>
+      </span>
+
+      <% if question.urgent? && !question.resolved? %>
+        <span class="badge text-bg-danger rounded-0">
+          急募
+        </span>
+      <% end %>
+    </div>
+
+    <div class="small">
+      <span><%= question.user.name %></span>
+      <span class="ms-3">
+        <%= question.created_at.strftime("%Y.%m.%d") %>
+      </span>
+    </div>
+
+  </div>
+
+  <h2 class="fs-5 fw-bold mb-0">
+    <%= link_to question.title,
+        question_path(question),
+        class: "text-dark text-decoration-none" %>
+  </h2>
+
+</article>

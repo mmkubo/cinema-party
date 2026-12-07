@@ -4,7 +4,9 @@ class Public::UsersController < Public::ApplicationController
 
   def mypage
     @user = Current.user
+    @shouts = @user.shouts.order(created_at: :desc)
     @notes = @user.notes.order(created_at: :desc)
+    @questions = @user.questions.order(created_at: :desc)
   end
 
   def show

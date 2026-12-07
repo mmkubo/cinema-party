@@ -3,90 +3,129 @@
 <section class="w-100 py-5" style="background-color: var(--cinema-bg);">
   <div class="container">
 
-    <div class="d-flex justify-content-between align-items-end mb-5">
-      <div>
-        <p class="small mb-2">MOVIE Q&A</p>
-        <h1 class="fw-bold mb-0" style="color: var(--cinema-accent);">
-          映画Q&A
-        </h1>
+    <div class="mx-auto" style="max-width: 1250px;">
+
+      <!-- ページ見出し -->
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-4 mb-5">
+        <div>
+          <p class="small mb-2">MOVIE Q&A</p>
+
+          <h1 class="fs-2 fw-bold mb-3" style="color: var(--cinema-accent);">
+            映画Q&A
+          </h1>
+
+          <p class="mb-0">
+            タイトルが思い出せない映画や、次に観たい映画をみんなに聞いてみよう。
+          </p>
+        </div>
+
       </div>
 
-      <%= link_to "ASK QUESTION",
-        new_question_path,
-        class: "btn btn-outline-dark rounded-0 px-4" %>
-          
+      <div class="row g-5 align-items-start">
+
+        <!-- 左：質問投稿 -->
+        <div class="col-12 col-lg-4">
+
+          <!-- 投稿フォーム -->
+          <% if authenticated_user? %>
+            <%= render "form", question: @question %>
+          <% else %>
+            <div class="qa-form-panel">
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <p class="mb-0">
+                  Q&Aの投稿にはログインが必要です。
+                </p>
+
+                <%= link_to "LOG IN",
+                    new_session_path,
+                    class: "btn btn-outline-dark rounded-0 px-4" %>
+              </div>
+            </div>
+          <% end %>
+
+        </div>
+
+        <!-- 右：Q&A一覧 -->
+        <div class="col-12 col-lg-7 offset-lg-1">
+
+          <!-- タブ -->
+          <ul class="nav qa-index-tabs" id="qaTabs" role="tablist">
+
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="open-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#open"
+                type="button"
+                role="tab"
+                aria-controls="open"
+                aria-selected="true">
+                回答受付中
+              </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+               <button
+                  class="nav-link"
+                  id="resolved-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#resolved"
+                  type="button"
+                  role="tab"
+                  aria-controls="resolved"
+                  aria-selected="false">
+                  解決済み
+                </button>
+            </li>
+
+          </ul>
+
+          <div class="qa-list-panel">
+
+            <div class="tab-content" id="qaTabsContent">
+
+              <!-- 回答受付中 -->
+              <div
+                class="tab-pane fade show active"
+                id="open"
+                role="tabpanel"
+                aria-labelledby="open-tab"
+                tabindex="0">
+
+                <% if @questions.any? %>
+                  <%= render partial: "question", collection: @questions %>
+                <% else %>
+                  <p class="mb-0">回答受付中のQ&Aはありません。</p>
+                <% end %>
+
+              </div>
+
+              <!-- 解決済み -->
+              <div
+                class="tab-pane fade"
+                id="resolved"
+                role="tabpanel"
+                aria-labelledby="resolved-tab"
+                tabindex="0">
+
+                <% if @resolved_questions.any? %>
+                  <%= render partial: "question", collection: @resolved_questions %>
+                <% else %>
+                  <p class="mb-0">解決済みのQ&Aはありません。</p>
+                <% end %>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
     </div>
-
-    <h2 class="fs-4 fw-bold border-bottom border-dark pb-3 mb-0">
-      回答受付中
-    </h2>
-
-    <% if @questions.any? %>
-      <% @questions.each do |question| %>
-        <div class="border-bottom border-dark py-4">
-
-          <div class="d-flex align-items-center gap-3 mb-2">
-
-            <span class="small fw-bold">
-              <%= question.question_type == 
-                  "title_search" ? "タイトル探し" : "おすすめ募集" %>
-            </span>
-
-            <% if question.urgent? %>
-              <span class="badge text-bg-danger rounded-0">急募</span>
-            <% end %>
-
-            <span class="small">回答受付中</span>
-
-          </div>
-
-          <%= link_to question.title,
-              question_path(question),
-              class: "fw-bold fs-5 text-dark text-decoration-none" %>
-
-          <div class="small mt-2">
-            <span><%= question.user.name %></span>
-            <span class="ms-3"><%= question.created_at.strftime("%Y.%m.%d") %></span>
-          </div>
-
-          <p class="mb-0 mt-3">
-            <%= truncate(question.body, length: 100) %>
-          </p>
-
-        </div>
-      <% end %>
-    <% else %>
-      <p class="py-4">回答受付中のQ&Aはありません。</p>
-    <% end %>
-
-    <h2 class="fs-4 fw-bold border-bottom border-dark pb-3 mt-5 mb-0">
-      解決済み
-    </h2>
-
-    <% if @resolved_questions.any? %>
-      <% @resolved_questions.each do |question| %>
-        <div class="border-bottom border-dark py-4">
-
-          <div class="d-flex align-items-center gap-3 mb-2">
-            <span class="small fw-bold">
-              <%= question.question_type == 
-                  "title_search" ? "タイトル探し" : "おすすめ募集" %>
-            </span>
-
-            <span class="small">解決済み</span>
-          </div>
-
-          <div class="mt-2">
-            <%= link_to question.title,
-                question_path(question),
-                class: "fw-bold fs-5 text-dark text-decoration-none" %>
-          </div>
-
-        </div>
-      <% end %>
-    <% else %>
-      <p class="py-4">解決済みのQ&Aはありません。</p>
-    <% end %>
 
   </div>
 </section>

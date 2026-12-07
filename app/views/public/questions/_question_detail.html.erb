@@ -1,0 +1,44 @@
+<div class="qa-question-panel">
+
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+    <span class="qa-tag">
+      <%= question.question_type == "title_search" ? "タイトル探し" : "おすすめ募集" %>
+    </span>
+
+    <% if question.urgent? && !question.resolved? %>
+      <span class="qa-tag qa-tag-urgent">急募</span>
+    <% end %>
+
+    <span class="qa-tag">
+      <%= question.resolved? ? "解決済み" : "回答受付中" %>
+    </span>
+  </div>
+
+  <h1 class="fs-4 fw-bold mb-3">
+    <%= question.title %>
+  </h1>
+
+  <div class="small mb-4">
+    <span class="fw-bold"><%= question.user.name %></span>
+    <span class="ms-3"><%= question.created_at.strftime("%Y.%m.%d") %></span>
+  </div>
+
+  <div class="lh-lg">
+    <%= simple_format(question.body) %>
+  </div>
+
+  <% if authenticated_user? &&
+        question.user == Current.user &&
+        !question.resolved? %>
+
+    <div class="mt-4">
+      <%= button_to "解決済みにする",
+          resolve_question_path(question),
+          method: :patch,
+          data: { turbo_confirm: "このQ&Aを解決済みにしますか？" },
+          class: "btn btn-outline-dark rounded-0 px-4" %>
+    </div>
+
+  <% end %>
+
+</div>

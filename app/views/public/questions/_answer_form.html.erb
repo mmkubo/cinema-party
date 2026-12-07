@@ -1,0 +1,31 @@
+<% if authenticated_user? && !question.resolved? %>
+
+  <%= form_with model: [question, answer], class: "mt-4" do |f| %>
+
+    <%= f.text_area :body,
+        rows: 3,
+        required: true,
+        placeholder: "回答を書く",
+        class: "form-control rounded-0 border-dark" %>
+
+    <div class="d-flex justify-content-end mt-2">
+      <%= f.submit "ANSWER",
+          class: "btn rounded-0 border-dark px-4",
+          style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
+    </div>
+
+  <% end %>
+
+<% elsif !authenticated_user? %>
+
+  <div class="d-flex align-items-center gap-3 mt-4">
+    <p class="small mb-0">
+      回答の投稿にはログインが必要です。
+    </p>
+
+    <%= link_to "LOG IN",
+        new_session_path,
+        class: "btn btn-outline-dark rounded-0 px-4" %>
+  </div>
+
+<% end %>

@@ -5,6 +5,7 @@ class Public::QuestionsController < Public::ApplicationController
   before_action :authorize_question_owner, only: :resolve
 
   def index
+    @question = Question.new
     @questions = Question.where(resolved: false)
                          .order(urgent: :desc, created_at: :desc)
 
@@ -17,17 +18,18 @@ class Public::QuestionsController < Public::ApplicationController
     @answer = @question.answers.new if authenticated_user?
   end
 
-  def new
-    @question = Question.new
-  end
-
   def create
     @question = Current.user.questions.new(question_params)
 
     if @question.save
       redirect_to question_path(@question)
     else
-      render :new, status: :unprocessable_entity
+      @questions = Question.where(resolved: false)
+                           .order(urgent: :desc, created_at: :desc)
+
+      @resolved_questions = Question.where(resolved: true)
+                                    .order(created_at: :desc)
+      render :index, status: :unprocessable_entity
     end
   end
 

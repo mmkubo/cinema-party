@@ -1,90 +1,78 @@
-<% set_breadcrumbs ["HOME", root_path],["MY PAGE", nil] %>
+<% set_breadcrumbs ["HOME", root_path], ["MY PAGE", nil] %>
 
 <section class="w-100 py-5" style="background-color: var(--cinema-bg);">
   <div class="container">
+    <div class="mx-auto" style="max-width: 1200px;">
 
-    <h1 class="fw-bold mb-5" style="color: var(--cinema-accent);">MY PAGE</h1>
+      <h1 class="fw-bold mb-5" style="color: var(--cinema-accent);">
+        MY PAGE
+      </h1>
 
-    <div class="d-flex justify-content-between align-items-end 
-      border-bottom border-dark pb-4 mb-5">
-
-      <div>
-        <h2 class="fs-2 fw-bold mb-2"><%= @user.name %></h2>
-        <p class="mb-0"><%= @user.email_address %></p>
-      </div>
-
-      <%= link_to "EDIT PROFILE", 
-          edit_user_path(@user), class: "btn btn-outline-dark rounded-0 px-3 py-2" %>
-    
-    </div>
-
-    <%# 観る予定機能実装後に表示
-    <div class="border-bottom border-dark py-4">
-
-      <div class="row">
-        <div class="col-2">
-          <span class="fs-4 fw-bold">01</span>
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 border-bottom border-dark pb-4 mb-5">
+        <div>
+          <h2 class="fs-2 fw-bold mb-2"><%= @user.name %></h2>
+          <p class="mb-0"><%= @user.email_address %></p>
         </div>
 
-        <div class="col-10">
-          <h2 class="fs-3 fw-bold mb-3">WATCH LIST</h2>
-          <p class="mb-0">観る予定の映画はまだありません。</p>
+        <div class="d-flex gap-2">
+          <%= link_to "VIEW PROFILE",
+              user_path(@user),
+              class: "btn btn-outline-dark rounded-0 px-3 py-2" %>
+
+          <%= link_to "EDIT PROFILE",
+              edit_user_path(@user),
+              class: "btn btn-outline-dark rounded-0 px-3 py-2" %>
         </div>
       </div>
 
-    </div>
-    %>
+      <div class="p-4" style="background-color: var(--cinema-light);">
+        <ul class="nav nav-underline gap-4 mb-4">
+          <li class="nav-item">
+            <button class="nav-link active text-dark fw-bold"
+                    data-bs-toggle="tab"
+                    data-bs-target="#mypage-shouts"
+                    type="button">
+              SHOUT
+            </button>
+          </li>
 
-    <div class="border-bottom border-dark py-4">
+          <li class="nav-item">
+            <button class="nav-link text-dark fw-bold"
+                    data-bs-toggle="tab"
+                    data-bs-target="#mypage-notes"
+                    type="button">
+              NOTE
+            </button>
+          </li>
 
-      <div class="row">
-        <div class="col-2">
-          <span class="fs-4 fw-bold">01</span>
+          <li class="nav-item">
+            <button class="nav-link text-dark fw-bold"
+                    data-bs-toggle="tab"
+                    data-bs-target="#mypage-questions"
+                    type="button">
+              Q&A
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+
+          <div class="tab-pane fade show active" id="mypage-shouts">
+            <%= render "mypage_shouts", shouts: @shouts %>
+          </div>
+
+          <div class="tab-pane fade" id="mypage-notes">
+            <%= render "mypage_notes", notes: @notes %>
+          </div>
+
+          <div class="tab-pane fade" id="mypage-questions">
+            <%= render "mypage_questions", questions: @questions %>
+          </div>
+
         </div>
 
-        <div class="col-10">
-          <h2 class="fs-3 fw-bold mb-3">Note</h2>
-
-          <% if @notes.any? %>
-            <% @notes.each do |note| %>
-              <div class="border-bottom border-dark py-3">
-
-                <p class="small mb-1"><%= note.movie.title %></p>
-
-                <div class="d-flex align-items-baseline flex-wrap">
-                  <%= link_to note.title,note_path(note),
-                      class: "fw-bold fs-5 text-dark text-decoration-none" %>
-
-                  <span class="small ms-4"><%= note.created_at.strftime("%Y.%m.%d") %></span>
-                </div>
-
-              </div>
-            <% end %>
-
-          <% else %>
-            <p class="mb-0">投稿したNoteはまだありません。</p>
-          <% end %>
-        </div>
       </div>
 
     </div>
-
-    <%# Q&A実装後に表示
-    <div class="border-bottom border-dark py-4">
-
-      <div class="row">
-        <div class="col-2">
-          <span class="fs-4 fw-bold">03</span>
-        </div>
-
-        <div class="col-10">
-          <h2 class="fs-3 fw-bold mb-3">Q&A</h2>
-          <p class="mb-0">投稿したQ&Aはまだありません。</p>
-        </div>
-      </div>
-
-    </div>
-    %>
-
   </div>
 </section>

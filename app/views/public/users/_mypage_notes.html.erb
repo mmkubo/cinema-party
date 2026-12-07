@@ -1,0 +1,44 @@
+<div class="d-flex justify-content-between align-items-end mb-4">
+  <div>
+    <h2 class="fs-4 fw-bold mb-1">MY NOTES</h2>
+    <span class="small">
+      <%= notes.count %> <%= notes.count == 1 ? "NOTE" : "NOTES" %>
+    </span>
+  </div>
+</div>
+
+<% if notes.any? %>
+
+  <div class="border-top border-dark">
+    <% notes.each do |note| %>
+
+      <div class="border-bottom border-dark py-3">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+
+          <div>
+            <p class="small mb-1"><%= note.movie.title %></p>
+
+            <%= link_to note.title,
+                note_path(note),
+                class: "fw-bold fs-5 text-dark text-decoration-none" %>
+
+            <p class="small text-secondary mb-0 mt-1">
+              <%= note.created_at.strftime("%Y.%m.%d") %>
+            </p>
+          </div>
+
+          <%= link_to "EDIT",
+              edit_note_path(note),
+              class: "small text-dark" %>
+
+        </div>
+      </div>
+
+    <% end %>
+  </div>
+
+<% else %>
+
+  <p class="mb-0">投稿したNoteはまだありません。</p>
+
+<% end %>

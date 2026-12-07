@@ -1,0 +1,87 @@
+<div class="row g-4 align-items-start mb-4">
+
+  <!-- 左：見出し・件数 -->
+  <div class="col-12 col-lg-4">
+    <p class="fw-bold fs-4 mb-1">SHOUT IT OUT.</p>
+    <span class="small"><%= shouts.count %> SHOUTS</span>
+  </div>
+
+
+  <!-- 右：投稿フォーム -->
+  <div class="col-12 col-lg-8">
+
+    <% if authenticated_user? %>
+
+      <%= form_with model: [movie, shout] do |f| %>
+
+        <%= f.text_area :body,
+            class: "form-control rounded-0 border-dark",
+            rows: 3,
+            placeholder: "この映画について叫ぶ",
+            required: true %>
+
+        <div class="d-flex justify-content-end mt-2">
+          <%= f.submit "SHOUT",
+              class: "btn rounded-0 border-dark px-4",
+              style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
+        </div>
+
+      <% end %>
+
+    <% else %>
+
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <p class="mb-0">投稿にはログインが必要です。</p>
+
+        <%= link_to "LOG IN",
+            new_session_path(return_to: movie_path(movie)),
+            class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>
+
+
+<!-- Shout一覧 -->
+<div class="border-top border-dark mt-4">
+
+  <% shouts.each do |shout_item| %>
+
+    <div class="border-bottom border-dark py-3">
+
+      <div class="d-flex justify-content-between align-items-center mb-2">
+
+        <div class="d-flex align-items-center gap-3">
+
+          <%= link_to shout_item.user.name,
+              user_path(shout_item.user),
+              class: "fw-bold text-dark text-decoration-none" %>
+
+          <span class="small text-secondary">
+            <%= time_ago_in_words(shout_item.created_at).sub("about ", "") %> ago
+          </span>
+
+        </div>
+
+        <% if Current.user == shout_item.user %>
+          <%= button_to "削除",
+              shout_path(shout_item),
+              method: :delete,
+              data: { turbo_confirm: "削除しますか？" },
+              class: "btn btn-sm p-0 border-0 bg-transparent text-decoration-underline" %>
+        <% end %>
+
+      </div>
+
+      <p class="mb-0">
+        <%= shout_item.body %>
+      </p>
+
+    </div>
+
+  <% end %>
+
+</div>
