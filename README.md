@@ -33,7 +33,7 @@
 - [アプリケーション詳細設計書](https://docs.google.com/spreadsheets/d/13-o251OF2Tn3UaqvfwlAvxcfeHQ7ljLjstoqsKVpH3Y/edit?usp=sharing)
 ​
 ## 開発環境
-- OS：Windows
+- OS：macOS
 - 言語：HTML,CSS,JavaScript,Ruby,SQL
 - フレームワーク：Ruby on Rails
 - IDE：Visual Studio Code（VSCode）
