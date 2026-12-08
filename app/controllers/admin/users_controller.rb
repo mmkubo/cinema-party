@@ -3,6 +3,14 @@ class Admin::UsersController < Admin::ApplicationController
 
   def index
     @users = User.order(created_at: :desc)
+
+    if params[:keyword].present?
+      keyword = "%#{params[:keyword]}%"
+      @users = @users.where(
+        "name LIKE :keyword OR email_address LIKE :keyword",
+        keyword: keyword
+      )
+    end
   end
 
   def show
