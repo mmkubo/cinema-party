@@ -4,8 +4,17 @@
   <div class="col-12 col-lg-4">
     <p class="fw-bold fs-4 mb-1">SHOUT IT OUT.</p>
     <span class="small"><%= shouts.count %> SHOUTS</span>
-  </div>
 
+    <div class="d-flex gap-3 mt-3">
+      <%= link_to "NEW",
+          movie_path(movie),
+          class: "small text-dark" %>
+
+      <%= link_to "POPULAR THIS WEEK",
+          movie_path(movie, sort: "popular"),
+          class: "small text-dark" %>
+    </div>
+  </div>
 
   <!-- 右：投稿フォーム -->
   <div class="col-12 col-lg-8">
