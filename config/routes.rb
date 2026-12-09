@@ -38,7 +38,9 @@ Rails.application.routes.draw do
     resources :users, only: [:show, :edit, :update] do
       member do
         patch :withdraw
+        get :follows
       end
+      resource :relationship, only: [:create, :destroy]
     end
 
     # 映画Q&A

@@ -9,6 +9,36 @@
       <%= @user.name %>
     </h1>
 
+    <div class="d-flex align-items-center gap-4 mb-4">
+
+      <%= link_to follows_user_path(@user),
+          class: "text-dark text-decoration-none" do %>
+        <span class="fw-bold"><%= @user.followings.count %></span>
+        <span class="small"> FOLLOWING</span>
+      <% end %>
+
+      <%= link_to follows_user_path(@user),
+          class: "text-dark text-decoration-none" do %>
+        <span class="fw-bold"><%= @user.followers.count %></span>
+        <span class="small"> FOLLOWERS</span>
+      <% end %>
+
+      <% if Current.user != @user %>
+        <% if Current.user.following?(@user) %>
+          <%= button_to "FOLLOWING",
+              user_relationship_path(@user),
+              method: :delete,
+              class: "btn btn-sm btn-dark rounded-0 px-4" %>
+        <% else %>
+          <%= button_to "FOLLOW",
+              user_relationship_path(@user),
+              method: :post,
+              class: "btn btn-sm btn-outline-dark rounded-0 px-4" %>
+        <% end %>
+      <% end %>
+
+    </div>
+
     <div class="border-top border-dark py-4">
 
       <h2 class="fs-3 fw-bold mb-4">RECENT SHOUTS</h2>

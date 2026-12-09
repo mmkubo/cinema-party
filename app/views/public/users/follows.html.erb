@@ -1,0 +1,69 @@
+<% set_breadcrumbs ["HOME", root_path], ["USER", user_path(@user)], ["FOLLOW", nil] %>
+
+<section class="w-100 py-5" style="background-color: var(--cinema-bg);">
+  <div class="container">
+
+    <p class="small mb-2">USER</p>
+
+    <h1 class="fw-bold mb-4" style="color: var(--cinema-accent);">
+      <%= @user.name %>
+    </h1>
+
+    <ul class="nav movie-tabs mb-4" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link active"
+          data-bs-toggle="tab"
+          data-bs-target="#following-pane"
+          type="button"
+          role="tab">
+          FOLLOWING <%= @followings.count %>
+        </button>
+      </li>
+
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link"
+          data-bs-toggle="tab"
+          data-bs-target="#followers-pane"
+          type="button"
+          role="tab">
+          FOLLOWERS <%= @followers.count %>
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+
+      <div class="tab-pane fade show active" id="following-pane" role="tabpanel">
+        <% if @followings.any? %>
+          <% @followings.each do |user| %>
+            <div class="border-bottom border-dark py-3">
+              <%= link_to user.name,
+                  user_path(user),
+                  class: "fw-bold text-dark text-decoration-none" %>
+            </div>
+          <% end %>
+        <% else %>
+          <p>まだフォローしているユーザーはいません。</p>
+        <% end %>
+      </div>
+
+      <div class="tab-pane fade" id="followers-pane" role="tabpanel">
+        <% if @followers.any? %>
+          <% @followers.each do |user| %>
+            <div class="border-bottom border-dark py-3">
+              <%= link_to user.name,
+                  user_path(user),
+                  class: "fw-bold text-dark text-decoration-none" %>
+            </div>
+          <% end %>
+        <% else %>
+          <p>まだフォロワーはいません。</p>
+        <% end %>
+      </div>
+
+    </div>
+
+  </div>
+</section>

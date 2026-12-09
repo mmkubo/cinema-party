@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_09_012411) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_09_020425) do
   create_table "admins", force: :cascade do |t|
     t.string "email_address"
     t.string "password_digest"
@@ -69,6 +69,13 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_09_012411) do
     t.boolean "urgent", default: false, null: false
     t.string "question_type", default: "title_search", null: false
     t.index ["user_id"], name: "index_questions_on_user_id"
+  end
+
+  create_table "relationships", force: :cascade do |t|
+    t.integer "follower_id"
+    t.integer "followed_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "sessions", force: :cascade do |t|
