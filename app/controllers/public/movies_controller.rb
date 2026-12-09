@@ -5,8 +5,20 @@ class Public::MoviesController < Public::ApplicationController
   def show
     @movie = Movie.find(params[:id])
     @shout = Shout.new
-    @shouts = @movie.shouts.order(created_at: :desc)
     @notes = @movie.notes.order(created_at: :desc)
+
+    if params[:sort] == "popular"
+      @shouts = @movie.shouts.includes(:shout_likes).sort_by do |shout|
+        weekly_like_count = shout.shout_likes.count do |like|
+          like.created_at >= 7.days.ago
+        end
+
+        [-weekly_like_count, -shout.created_at.to_i]
+      end
+    else
+      @shouts = @movie.shouts.order(created_at: :desc)
+    end
+
   end
 
   def search
