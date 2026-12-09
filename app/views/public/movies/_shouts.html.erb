@@ -76,9 +76,31 @@
 
       </div>
 
-      <p class="mb-0">
+      <p class="mb-2">
         <%= shout_item.body %>
       </p>
+
+      <div class="d-flex align-items-center gap-2">
+        <% if authenticated_user? %>
+          <% if shout_item.liked_by?(Current.user) %>
+            <%= button_to "♥",
+                shout_shout_like_path(shout_item),
+                method: :delete,
+                class: "btn btn-sm p-0 border-0 bg-transparent" %>
+          <% else %>
+            <%= button_to "♡",
+                shout_shout_like_path(shout_item),
+                method: :post,
+                class: "btn btn-sm p-0 border-0 bg-transparent" %>
+          <% end %>
+        <% else %>
+          <span>♡</span>
+        <% end %>
+
+        <span class="small">
+          <%= shout_item.shout_likes.count %>
+        </span>
+      </div>
 
     </div>
 

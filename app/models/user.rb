@@ -7,6 +7,8 @@ class User < ApplicationRecord
   has_many :note_comments, dependent: :destroy
   has_many :questions, dependent: :destroy
   has_many :answers, dependent: :destroy
+  has_many :shout_likes, dependent: :destroy
+  has_many :liked_shouts, through: :shout_likes, source: :shout
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
