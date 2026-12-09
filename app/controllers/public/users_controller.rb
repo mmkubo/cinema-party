@@ -1,5 +1,5 @@
 class Public::UsersController < Public::ApplicationController
-  before_action :set_user, only: [:show]
+  before_action :set_user, only: [:show, :follows]
   before_action :ensure_own_user, only: [:edit, :update, :withdraw]
 
   def mypage
@@ -31,6 +31,11 @@ class Public::UsersController < Public::ApplicationController
     Current.user.update(is_active: false)
     terminate_session
     redirect_to new_registration_path
+  end
+
+  def follows
+    @followings = @user.followings
+    @followers = @user.followers
   end
 
   private
