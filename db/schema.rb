@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_06_123408) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_09_012411) do
   create_table "admins", force: :cascade do |t|
     t.string "email_address"
     t.string "password_digest"
@@ -80,6 +80,15 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_123408) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "shout_likes", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "shout_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["shout_id"], name: "index_shout_likes_on_shout_id"
+    t.index ["user_id"], name: "index_shout_likes_on_user_id"
+  end
+
   create_table "shouts", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "movie_id", null: false
@@ -108,6 +117,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_123408) do
   add_foreign_key "notes", "users"
   add_foreign_key "questions", "users"
   add_foreign_key "sessions", "users"
+  add_foreign_key "shout_likes", "shouts"
+  add_foreign_key "shout_likes", "users"
   add_foreign_key "shouts", "movies"
   add_foreign_key "shouts", "users"
 end
