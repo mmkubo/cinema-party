@@ -27,7 +27,9 @@ Rails.application.routes.draw do
       resources :notes, only: [:new, :create]
     end
 
-    resources :shouts, only: [:destroy]
+    resources :shouts, only: [:destroy] do
+      resource :shout_like, only: [:create, :destroy]
+    end
 
     resources :notes, only: [:show, :edit, :update, :destroy] do
       resources :note_comments, only: [:create, :destroy]
