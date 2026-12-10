@@ -11,6 +11,9 @@ class Public::UsersController < Public::ApplicationController
                       .includes(:movie)
                       .where("watch_date >= ?", Date.current)
                       .order(watch_date: :asc)
+    @liked_shouts = @user.liked_shouts
+                     .includes(:movie, :user)
+                     .order("shout_likes.created_at DESC")
   end
 
   def show

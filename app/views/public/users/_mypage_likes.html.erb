@@ -1,0 +1,31 @@
+<% if liked_shouts.any? %>
+
+  <% liked_shouts.each do |shout| %>
+    <div class="border-bottom border-dark py-3">
+
+      <p class="small fw-bold mb-2">
+        <%= link_to shout.movie.title,
+            movie_path(shout.movie),
+            class: "text-dark text-decoration-none" %>
+      </p>
+
+      <p class="mb-3"><%= shout.body %></p>
+
+      <div class="d-flex flex-wrap align-items-center gap-3 small">
+        <%= link_to shout.user.name,
+            user_path(shout.user),
+            class: "text-dark text-decoration-none" %>
+
+        <span>
+          <%= shout.created_at.strftime("%Y.%m.%d") %>
+        </span>
+      </div>
+
+    </div>
+  <% end %>
+
+<% else %>
+
+  <p class="small mb-0">いいねしたShoutはありません。</p>
+
+<% end %>
