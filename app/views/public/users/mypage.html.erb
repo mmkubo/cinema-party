@@ -56,7 +56,6 @@
               SHOUT
             </button>
           </li>
-
           <li class="nav-item">
             <button class="nav-link text-dark fw-bold"
                     data-bs-toggle="tab"
@@ -65,7 +64,6 @@
               NOTE
             </button>
           </li>
-
           <li class="nav-item">
             <button class="nav-link text-dark fw-bold"
                     data-bs-toggle="tab"
@@ -74,10 +72,17 @@
               Q&A
             </button>
           </li>
+          <li class="nav-item">
+            <button class="nav-link text-dark fw-bold"
+                    data-bs-toggle="tab"
+                    data-bs-target="#mypage-likes"
+                    type="button">
+              LIKES
+            </button>
+          </li>
         </ul>
-
+        
         <div class="tab-content">
-
           <div class="tab-pane fade show active" id="mypage-watch-plans">
             <%= render "mypage_watch_plans", watch_plans: @watch_plans %>
           </div>
@@ -94,6 +99,9 @@
             <%= render "mypage_questions", questions: @questions %>
           </div>
 
+          <div class="tab-pane fade" id="mypage-likes">
+            <%= render "mypage_likes", liked_shouts: @liked_shouts %>
+          </div>
         </div>
 
       </div>
