@@ -15,5 +15,16 @@ class Public::ShoutLikesController < Public::ApplicationController
 
     redirect_to movie_path(shout.movie)
   end
+
+  private
+
+  # いいねを操作した画面に戻す
+  def redirect_path(shout)
+    if params[:from] == "lobby"
+      lobby_path(anchor: "lobby-shouts")
+    else
+      movie_path(shout.movie)
+    end
+  end
   
 end

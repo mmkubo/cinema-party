@@ -1,0 +1,48 @@
+<% set_breadcrumbs ["HOME", root_path], ["LOBBY", nil] %>
+
+<section class="w-100 py-5" style="background-color: var(--cinema-bg);">
+  <div class="container">
+
+    <div class="mx-auto" style="max-width: 1200px;">
+
+      <h1 class="fw-bold mb-5" style="color: var(--cinema-accent);">
+        LOBBY
+      </h1>
+
+      <!-- 今日見る映画 -->
+      <div class="mb-5">
+        <h2 class="fs-4 fw-bold mb-4">WATCHING TODAY</h2>
+
+        <%= render "lobby_movies",
+            movies: @today_movies,
+            counts: @today_counts %>
+      </div>
+
+      <!-- 明日見る映画 -->
+      <div class="mb-5">
+        <h2 class="fs-4 fw-bold mb-4">WATCHING TOMORROW</h2>
+
+        <%= render "lobby_movies",
+            movies: @tomorrow_movies,
+            counts: @tomorrow_counts %>
+      </div>
+
+      <!-- Shout -->
+      <div class="mb-5" id="lobby-shouts">
+        <h2 class="fs-4 fw-bold mb-2">VOICES IN THE LOBBY</h2>
+
+        <p class="small mb-4">
+          <% if authenticated_user? %>
+            フォローしているユーザーの新着Shout
+          <% else %>
+            みんなの新着Shout
+          <% end %>
+        </p>
+
+        <%= render "lobby_shouts", shouts: @lobby_shouts %>
+      </div>
+
+    </div>
+
+  </div>
+</section>
