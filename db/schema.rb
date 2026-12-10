@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_09_020425) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_10_014623) do
   create_table "admins", force: :cascade do |t|
     t.string "email_address"
     t.string "password_digest"
@@ -116,6 +116,17 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_09_020425) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  create_table "watch_plans", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "movie_id", null: false
+    t.date "watch_date", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["movie_id"], name: "index_watch_plans_on_movie_id"
+    t.index ["user_id", "movie_id", "watch_date"], name: "index_watch_plans_on_user_id_and_movie_id_and_watch_date", unique: true
+    t.index ["user_id"], name: "index_watch_plans_on_user_id"
+  end
+
   add_foreign_key "answers", "questions"
   add_foreign_key "answers", "users"
   add_foreign_key "note_comments", "notes"
@@ -128,4 +139,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_09_020425) do
   add_foreign_key "shout_likes", "users"
   add_foreign_key "shouts", "movies"
   add_foreign_key "shouts", "users"
+  add_foreign_key "watch_plans", "movies"
+  add_foreign_key "watch_plans", "users"
 end

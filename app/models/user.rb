@@ -9,6 +9,7 @@ class User < ApplicationRecord
   has_many :answers, dependent: :destroy
   has_many :shout_likes, dependent: :destroy
   has_many :liked_shouts, through: :shout_likes, source: :shout
+  has_many :watch_plans, dependent: :destroy
 
   has_many :active_relationships, class_name: "Relationship", foreign_key: "follower_id", dependent: :destroy
 

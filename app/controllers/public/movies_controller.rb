@@ -1,11 +1,24 @@
 class Public::MoviesController < Public::ApplicationController
   # 映画詳細はゲストでも閲覧可能
   allow_unauthenticated_access
+  before_action :resume_session, only: :show
 
   def show
     @movie = Movie.find(params[:id])
     @shout = Shout.new
     @notes = @movie.notes.order(created_at: :desc)
+
+    @today_watch_plan = Current.user&.watch_plans&.find_by(
+      movie: @movie,
+      watch_date: Date.current
+    )
+    @tomorrow_watch_plan = Current.user&.watch_plans&.find_by(
+      movie: @movie,
+      watch_date: Date.tomorrow
+    )
+    @today_watchers_count = @movie.watch_plans.where(
+      watch_date: Date.current
+    ).count
 
     if params[:sort] == "popular"
       @shouts = @movie.shouts.includes(:shout_likes).sort_by do |shout|

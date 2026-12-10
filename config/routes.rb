@@ -23,8 +23,10 @@ Rails.application.routes.draw do
       collection do
         get :search
        end
+
       resources :shouts, only: [:create]
       resources :notes, only: [:new, :create]
+      resource :watch_plan, only: [:create, :destroy]
     end
 
     resources :shouts, only: [:destroy] do
