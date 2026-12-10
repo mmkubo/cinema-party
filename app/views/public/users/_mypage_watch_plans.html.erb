@@ -1,0 +1,31 @@
+<% if watch_plans.any? %>
+
+  <% watch_plans.group_by(&:watch_date).each do |date, plans| %>
+
+    <div class="mb-4">
+      <h3 class="fs-6 fw-bold mb-3">
+        <%= date.strftime("%Y.%m.%d") %>
+
+        <% if date == Date.current %>
+          TODAY
+        <% elsif date == Date.tomorrow %>
+          TOMORROW
+        <% end %>
+      </h3>
+
+      <% plans.each do |watch_plan| %>
+        <div class="border-bottom border-dark py-3">
+          <%= link_to watch_plan.movie.title,
+              movie_path(watch_plan.movie),
+              class: "text-dark fw-bold text-decoration-none" %>
+        </div>
+      <% end %>
+    </div>
+
+  <% end %>
+
+<% else %>
+
+  <p class="small mb-0">視聴予定の映画はありません。</p>
+
+<% end %>

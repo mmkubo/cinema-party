@@ -7,6 +7,10 @@ class Public::UsersController < Public::ApplicationController
     @shouts = @user.shouts.order(created_at: :desc)
     @notes = @user.notes.order(created_at: :desc)
     @questions = @user.questions.order(created_at: :desc)
+    @watch_plans = @user.watch_plans
+                      .includes(:movie)
+                      .where("watch_date >= ?", Date.current)
+                      .order(watch_date: :asc)
   end
 
   def show

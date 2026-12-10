@@ -43,6 +43,14 @@
           <li class="nav-item">
             <button class="nav-link active text-dark fw-bold"
                     data-bs-toggle="tab"
+                    data-bs-target="#mypage-watch-plans"
+                    type="button">
+              WATCH PLAN
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link text-dark fw-bold"
+                    data-bs-toggle="tab"
                     data-bs-target="#mypage-shouts"
                     type="button">
               SHOUT
@@ -70,7 +78,11 @@
 
         <div class="tab-content">
 
-          <div class="tab-pane fade show active" id="mypage-shouts">
+          <div class="tab-pane fade show active" id="mypage-watch-plans">
+            <%= render "mypage_watch_plans", watch_plans: @watch_plans %>
+          </div>
+
+          <div class="tab-pane fade" id="mypage-shouts">
             <%= render "mypage_shouts", shouts: @shouts %>
           </div>
 
