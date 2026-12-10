@@ -55,7 +55,13 @@
         <span class="fw-bold">USER SEARCH</span>
       <% end %>
 
-    <% else %>
+      <%= link_to mypage_path(tab: "likes"),
+          class: "d-flex gap-3 py-4 border-bottom border-dark text-dark text-decoration-none" do %>
+        <span class="small">03</span>
+        <span class="fw-bold">LIKES</span>
+      <% end %>
+
+      <% else %>
 
       <div class="d-lg-none">
         <%= link_to "LOG IN",
