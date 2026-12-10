@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   scope module: :public do
     root to: "homes#top"
     get "mypage", to: "users#mypage", as: :mypage
+    get "lobby", to: "homes#lobby", as: :lobby
 
     # 投稿・ユーザー検索
     get "search", to: "searches#search", as: :search

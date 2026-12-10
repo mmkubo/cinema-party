@@ -1,0 +1,60 @@
+<% if shouts.any? %>
+
+  <div class="row g-4">
+
+    <% shouts.each do |shout| %>
+      <div class="col-12 col-md-6">
+
+        <div class="border border-dark p-4"
+             style="background-color: var(--cinema-light);">
+
+          <p class="fw-bold mb-3">
+            <%= shout.body %>
+          </p>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 small">
+
+            <% if authenticated_user? %>
+              <%= link_to shout.user.name,
+                  user_path(shout.user),
+                  class: "text-dark text-decoration-none" %>
+            <% else %>
+              <span><%= shout.user.name %></span>
+            <% end %>
+
+            <%= link_to shout.movie.title,
+                movie_path(shout.movie),
+                class: "text-dark text-decoration-none" %>
+            
+            <% if authenticated_user? %>
+              <% if shout.liked_by?(Current.user) %>
+                <%= button_to "♥ #{shout.shout_likes.count}",
+                    shout_shout_like_path(shout),
+                    method: :delete,
+                    params: { from: "lobby" },
+                    class: "btn btn-sm border-0 p-0 text-danger" %>
+              <% else %>
+                <%= button_to "♡ #{shout.shout_likes.count}",
+                    shout_shout_like_path(shout),
+                    method: :post,
+                    params: { from: "lobby" },
+                    class: "btn btn-sm border-0 p-0 text-dark" %>
+              <% end %>
+            <% else %>
+              <span>♡ <%= shout.shout_likes.count %></span>
+            <% end %>
+
+          </div>
+
+        </div>
+
+      </div>
+    <% end %>
+
+  </div>
+
+<% else %>
+
+  <p class="small mb-0">まだ表示できるShoutはありません。</p>
+
+<% end %>
