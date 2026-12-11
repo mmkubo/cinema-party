@@ -39,6 +39,10 @@
                   admin_users_path,
                   class: "text-dark text-decoration-none" %>
 
+              <%= link_to "MOVIES",
+                  admin_movies_path,
+                  class: "text-dark text-decoration-none" %>
+
               <%= link_to "LOG OUT",
                   admin_destroy_session_path,
                   data: { turbo_method: :delete },
@@ -49,6 +53,18 @@
         </div>
       </nav>
     </header>
+
+    <% if flash[:notice] %>
+      <div class="container py-3">
+        <p class="mb-0"><%= flash[:notice] %></p>
+      </div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="container py-3">
+        <p class="mb-0"><%= flash[:alert] %></p>
+      </div>
+    <% end %>
 
     <%= yield %>
 

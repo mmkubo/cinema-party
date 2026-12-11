@@ -1,0 +1,59 @@
+<% if movie.errors.any? %>
+  <div class="border border-dark p-3 mb-4">
+    <p class="fw-bold mb-2">入力内容を確認してください。</p>
+
+    <ul class="mb-0">
+      <% movie.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: [:admin, movie] do |f| %>
+
+  <div class="mb-4">
+    <%= f.label :title, "TITLE",
+        class: "form-label small fw-bold" %>
+
+    <%= f.text_field :title,
+        class: "form-control rounded-0 border-dark py-3" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :release_date, "RELEASE DATE",
+        class: "form-label small fw-bold" %>
+
+    <%= f.date_field :release_date,
+        class: "form-control rounded-0 border-dark py-3" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :director, "DIRECTOR",
+        class: "form-label small fw-bold" %>
+
+    <%= f.text_field :director,
+        class: "form-control rounded-0 border-dark py-3" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :plot_summary, "PLOT SUMMARY",
+        class: "form-label small fw-bold" %>
+
+    <%= f.text_area :plot_summary,
+        rows: 6,
+        class: "form-control rounded-0 border-dark py-3" %>
+  </div>
+
+  <div class="d-flex flex-wrap align-items-center gap-3">
+
+    <%= f.submit submit_label,
+        class: "btn rounded-0 border-dark px-5 py-2",
+        style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
+
+    <%= link_to "CANCEL", cancel_path,
+        class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
+
+  </div>
+
+<% end %>
