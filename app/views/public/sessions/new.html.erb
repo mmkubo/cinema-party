@@ -34,10 +34,15 @@
           </div>
           
           <%# ----パスワード再設定機能は要検討---- %>
+          
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <%= form.submit "LOG IN",
+                class: "btn rounded-0 border-dark px-5 py-2",
+                style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
 
-          <%= form.submit  "LOG IN",
-            class: "btn rounded-0 border-dark px-5 py-2",
-            style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
+            <%= link_to "Create an account", new_registration_path,
+                class: "small text-dark" %>
+          </div>
         <% end %>
 
       </div>

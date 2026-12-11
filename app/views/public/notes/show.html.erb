@@ -94,9 +94,13 @@
               </div>
             <% end %>
           <% else %>
-            <p class="small mt-4 mb-0">
-              コメントの投稿にはログインが必要です。
-            </p>
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+              <p class="mb-0">コメントの投稿にはログインが必要です。</p>
+
+              <%= link_to "LOG IN",
+                  new_session_path(return_to: note_path(@note)),
+                  class: "btn btn-outline-dark rounded-0 px-4 py-2" %>
+            </div>
           <% end %>
 
       </div>
