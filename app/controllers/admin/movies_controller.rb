@@ -52,6 +52,6 @@ class Admin::MoviesController < Admin::ApplicationController
   end
 
   def movie_params
-    params.require(:movie).permit(:title, :plot_summary, :release_date, :director)
+    params.require(:movie).permit(:title, :plot_summary, :release_date, :director, :image)
   end
 end

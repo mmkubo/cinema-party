@@ -13,13 +13,24 @@
         <% end %>
       </h3>
 
-      <% plans.each do |watch_plan| %>
-        <div class="border-bottom border-dark py-3">
-          <%= link_to watch_plan.movie.title,
-              movie_path(watch_plan.movie),
-              class: "text-dark fw-bold text-decoration-none" %>
-        </div>
-      <% end %>
+     <% plans.each do |watch_plan| %>
+      <div class="border-bottom border-dark py-3">
+
+        <%= link_to movie_path(watch_plan.movie),
+            class: "d-flex align-items-center gap-3 text-dark text-decoration-none" do %>
+
+          <div class="flex-shrink-0" style="width: 64px; aspect-ratio: 3 / 4;">
+            <%= render "public/movies/movie_image", movie: watch_plan.movie %>
+          </div>
+
+          <span class="fw-bold">
+            <%= watch_plan.movie.title %>
+          </span>
+
+        <% end %>
+
+      </div>
+    <% end %>
     </div>
 
   <% end %>

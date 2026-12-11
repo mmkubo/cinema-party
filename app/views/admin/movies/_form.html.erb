@@ -11,6 +11,26 @@
 <% end %>
 
 <%= form_with model: [:admin, movie] do |f| %>
+  <div class="mb-4">
+    <%= f.label :image, "MOVIE IMAGE",
+        class: "form-label small fw-bold" %>
+
+    <% if movie.persisted? && movie.image.attached? %>
+      <div class="mb-3">
+        <%= image_tag movie.image,
+            class: "img-fluid border border-dark",
+            style: "max-height: 240px;" %>
+      </div>
+    <% end %>
+
+    <%= f.file_field :image,
+        accept: "image/jpeg,image/png,image/webp",
+        class: "form-control rounded-0 border-dark" %>
+
+    <p class="small mt-2 mb-0">
+      JPG・PNG・WebP形式 / 5MB以下
+    </p>
+  </div>
 
   <div class="mb-4">
     <%= f.label :title, "TITLE",
