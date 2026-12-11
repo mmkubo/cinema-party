@@ -1,0 +1,9 @@
+<% if movie.image.attached? %>
+  <%= image_tag movie.image,
+      class: "w-100 h-100 object-fit-contain",
+      alt: movie.title %>
+<% else %>
+  <%= image_tag "no_image.png",
+      class: "w-100 h-100 object-fit-contain",
+      alt: "NO IMAGE" %>
+<% end %>

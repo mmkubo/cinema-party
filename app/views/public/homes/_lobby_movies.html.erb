@@ -8,10 +8,8 @@
         <%= link_to movie_path(movie),
             class: "text-dark text-decoration-none" do %>
 
-          <div class="ratio ratio-4x3 border border-dark mb-2">
-            <div class="d-flex align-items-center justify-content-center">
-              <span class="small">MOVIE VISUAL</span>
-            </div>
+          <div class="mb-2" style="aspect-ratio: 3 / 4;">
+            <%= render "public/movies/movie_image", movie: movie %>
           </div>
 
           <p class="fw-bold mb-1"><%= movie.title %></p>

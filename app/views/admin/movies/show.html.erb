@@ -9,6 +9,17 @@
       </h1>
     </div>
 
+    <div class="mb-4">
+      <% if @movie.image.attached? %>
+        <%= image_tag @movie.image,
+            class: "img-fluid border border-dark",
+            style: "max-height: 360px;",
+            alt: @movie.title %>
+      <% else %>
+        <p class="small mb-0">画像未登録</p>
+      <% end %>
+    </div>
+
     <div class="border-top border-dark">
 
       <div class="border-bottom border-dark py-3">
