@@ -52,7 +52,7 @@ class Public::UsersController < Public::ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(:name, :email_address)
+    params.require(:user).permit(:name, :email_address, :avatar)
   end
 
   def ensure_own_user

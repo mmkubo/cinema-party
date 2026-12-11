@@ -180,6 +180,14 @@
   box-shadow: none;
 }
 
+/* アバター */
+
+.avatar-image {
+  border: 3px solid transparent;
+}
+.avatar-radio:checked + .avatar-image {
+  border-color: var(--cinema-accent);
+}
 
 /* Responsive */
 

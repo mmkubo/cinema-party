@@ -14,13 +14,33 @@
 
           <div class="d-flex flex-wrap align-items-center gap-3 small">
 
-            <% if authenticated_user? %>
-              <%= link_to shout.user.name,
-                  user_path(shout.user),
-                  class: "text-dark text-decoration-none" %>
-            <% else %>
-              <span><%= shout.user.name %></span>
-            <% end %>
+            <div class="d-flex align-items-center gap-2">
+              <% if authenticated_user? %>
+                <%= link_to user_path(shout.user), class: "text-decoration-none" do %>
+                  <%= image_tag(
+                        shout.user.avatar.presence || "no_image.png",
+                        width: 36,
+                        height: 36,
+                        class: "rounded-circle border border-dark",
+                        style: "object-fit: cover;"
+                      ) %>
+                <% end %>
+
+                <%= link_to shout.user.name,
+                    user_path(shout.user),
+                    class: "text-dark text-decoration-none" %>
+              <% else %>
+                <%= image_tag(
+                      shout.user.avatar.presence || "no_image.png",
+                      width: 36,
+                      height: 36,
+                      class: "rounded-circle border border-dark",
+                      style: "object-fit: cover;"
+                    ) %>
+
+                <span><%= shout.user.name %></span>
+              <% end %>
+            </div>
 
             <%= link_to shout.movie.title,
                 movie_path(shout.movie),

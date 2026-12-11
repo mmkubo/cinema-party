@@ -11,14 +11,26 @@
 
       <p class="mb-3"><%= shout.body %></p>
 
-      <div class="d-flex flex-wrap align-items-center gap-3 small">
+      <div class="d-flex flex-wrap align-items-center gap-2 small">
+
+        <%= link_to user_path(shout.user), class: "text-decoration-none" do %>
+          <%= image_tag(
+                shout.user.avatar.presence || "no_image.png",
+                width: 36,
+                height: 36,
+                class: "rounded-circle border border-dark",
+                style: "object-fit: cover;"
+              ) %>
+        <% end %>
+
         <%= link_to shout.user.name,
             user_path(shout.user),
             class: "text-dark text-decoration-none" %>
 
-        <span>
+        <span class="text-secondary">
           <%= shout.created_at.strftime("%Y.%m.%d") %>
         </span>
+
       </div>
 
     </div>
