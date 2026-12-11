@@ -40,6 +40,25 @@
                 class: "form-control rounded-0 border-dark py-3" %>
           </div>
 
+          <div class="mb-4">
+            <p class="mb-3">PROFILE ICON</p>
+
+            <div class="d-flex gap-3 flex-wrap">
+              <% 4.times do |i| %>
+                <% avatar = "avatar_#{i + 1}.png" %>
+
+                <label>
+                  <%= f.radio_button :avatar, avatar, class: "d-none avatar-radio"  %>
+                  <%= image_tag avatar,
+                      width: 80,
+                      height: 80,
+                      class: "rounded-circle avatar-image",
+                      style: "object-fit: cover; cursor: pointer;" %>
+                </label>
+              <% end %>
+            </div>
+          </div>
+
           <%= f.submit "SAVE CHANGES",class: "btn rounded-0 border-dark px-5 py-2",
               style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
 

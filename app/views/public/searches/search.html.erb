@@ -51,9 +51,22 @@
 
         <% if @users.any? %>
           <% @users.each do |user| %>
-            <div class="border-bottom border-dark py-3">
-              <%= link_to user.name, user_path(user),
+            <div class="d-flex align-items-center gap-3 border-bottom border-dark py-3">
+
+              <%= link_to user_path(user), class: "text-decoration-none" do %>
+                <%= image_tag(
+                      user.avatar.presence || "no_image.png",
+                      width: 48,
+                      height: 48,
+                      class: "rounded-circle border border-dark",
+                      style: "object-fit: cover;"
+                    ) %>
+              <% end %>
+
+              <%= link_to user.name,
+                  user_path(user),
                   class: "fw-bold text-dark text-decoration-none" %>
+
             </div>
           <% end %>
         <% else %>
@@ -75,9 +88,22 @@
               <%= link_to note.title, note_path(note),
                   class: "fw-bold fs-5 text-dark text-decoration-none" %>
 
-              <div class="small mt-2">
+              <div class="d-flex align-items-center gap-2 small mt-2">
+
+                <%= image_tag(
+                      note.user.avatar.presence || "no_image.png",
+                      width: 36,
+                      height: 36,
+                      class: "rounded-circle border border-dark",
+                      style: "object-fit: cover;"
+                    ) %>
+
                 <span><%= note.user.name %></span>
-                <span class="ms-3"><%= note.created_at.strftime("%Y.%m.%d") %></span>
+
+                <span class="ms-2">
+                  <%= note.created_at.strftime("%Y.%m.%d") %>
+                </span>
+
               </div>
 
               <p class="mb-0 mt-2">

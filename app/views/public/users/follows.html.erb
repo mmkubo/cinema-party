@@ -38,10 +38,22 @@
       <div class="tab-pane fade show active" id="following-pane" role="tabpanel">
         <% if @followings.any? %>
           <% @followings.each do |user| %>
-            <div class="border-bottom border-dark py-3">
+            <div class="d-flex align-items-center gap-3 border-bottom border-dark py-3">
+
+              <%= link_to user_path(user), class: "text-decoration-none" do %>
+                <%= image_tag(
+                      user.avatar.presence || "no_image.png",
+                      width: 48,
+                      height: 48,
+                      class: "rounded-circle border border-dark",
+                      style: "object-fit: cover;"
+                    ) %>
+              <% end %>
+
               <%= link_to user.name,
                   user_path(user),
                   class: "fw-bold text-dark text-decoration-none" %>
+
             </div>
           <% end %>
         <% else %>
@@ -52,10 +64,22 @@
       <div class="tab-pane fade" id="followers-pane" role="tabpanel">
         <% if @followers.any? %>
           <% @followers.each do |user| %>
-            <div class="border-bottom border-dark py-3">
+            <div class="d-flex align-items-center gap-3 border-bottom border-dark py-3">
+
+              <%= link_to user_path(user), class: "text-decoration-none" do %>
+                <%= image_tag(
+                      user.avatar.presence || "no_image.png",
+                      width: 48,
+                      height: 48,
+                      class: "rounded-circle border border-dark",
+                      style: "object-fit: cover;"
+                    ) %>
+              <% end %>
+
               <%= link_to user.name,
                   user_path(user),
                   class: "fw-bold text-dark text-decoration-none" %>
+
             </div>
           <% end %>
         <% else %>

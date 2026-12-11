@@ -65,13 +65,24 @@
 
         <div class="d-flex align-items-center gap-3">
 
-          <%= link_to shout_item.user.name,
-              user_path(shout_item.user),
-              class: "fw-bold text-dark text-decoration-none" %>
+          <%= link_to user_path(shout_item.user), class: "text-decoration-none" do %>
+            <%= image_tag(
+                  shout_item.user.avatar.present? ? shout_item.user.avatar : "no_image.png",
+                  alt: shout_item.user.name,
+                  class: "rounded-circle border border-dark",
+                  size: "48x48"
+                ) %>
+          <% end %>
 
-          <span class="small text-secondary">
-            <%= time_ago_in_words(shout_item.created_at).sub("about ", "") %> ago
-          </span>
+          <div class="d-flex align-items-center gap-3">
+            <%= link_to shout_item.user.name,
+                user_path(shout_item.user),
+                class: "fw-bold text-dark text-decoration-none" %>
+
+            <span class="small text-secondary">
+              <%= time_ago_in_words(shout_item.created_at).sub("about ", "") %> ago
+            </span>
+          </div>
 
         </div>
 
