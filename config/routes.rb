@@ -68,6 +68,7 @@ Rails.application.routes.draw do
         patch :reactivate
       end
     end
+    resources :movies
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
