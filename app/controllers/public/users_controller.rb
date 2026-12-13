@@ -1,6 +1,7 @@
 class Public::UsersController < Public::ApplicationController
   before_action :set_user, only: [:show, :follows]
   before_action :ensure_own_user, only: [:edit, :update, :withdraw]
+  before_action :ensure_guest_user, only: [:edit, :update, :withdraw]
 
   def mypage
     @user = Current.user
@@ -57,5 +58,12 @@ class Public::UsersController < Public::ApplicationController
 
   def ensure_own_user
     redirect_to mypage_path unless params[:id].to_i == Current.user.id
+  end
+
+  def ensure_guest_user
+    if Current.user&.guest_user?
+      redirect_to user_path(Current.user),
+                  alert: "ゲストユーザーはプロフィールを編集できません。"
+    end
   end
 end

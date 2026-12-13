@@ -37,9 +37,11 @@
                   user_path(@user),
                   class: "btn btn-sm btn-outline-dark rounded-0 px-3" %>
 
-              <%= link_to "EDIT PROFILE",
-                  edit_user_path(@user),
-                  class: "btn btn-sm btn-outline-dark rounded-0 px-3" %>
+              <% unless Current.user&.guest_user? %>
+                <%= link_to "EDIT PROFILE",
+                    edit_user_path(@user),
+                    class: "btn btn-sm btn-outline-dark rounded-0 px-3" %>
+              <% end %> 
 
             </div>
           </div>

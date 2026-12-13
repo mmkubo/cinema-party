@@ -15,6 +15,7 @@ Rails.application.routes.draw do
     # ログイン・ログアウト
     get "users/sign_in", to: "sessions#new", as: :new_session
     post "users/sign_in", to: "sessions#create", as: :session
+    post "users/guest_sign_in", to: "sessions#guest_login", as: :guest_session
     delete "users/sign_out", to: "sessions#destroy", as: :destroy_session
 
     # パスワード再設定
