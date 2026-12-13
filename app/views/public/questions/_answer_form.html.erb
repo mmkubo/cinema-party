@@ -3,7 +3,7 @@
   <%= form_with model: [question, answer], class: "mt-4" do |f| %>
 
     <%= f.text_area :body,
-        rows: 3,
+        rows: 6,
         required: true,
         placeholder: "回答を書く",
         class: "form-control rounded-0 border-dark" %>

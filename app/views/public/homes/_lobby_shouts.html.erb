@@ -5,64 +5,87 @@
     <% shouts.each do |shout| %>
       <div class="col-12 col-md-6">
 
-        <div class="border border-dark p-4"
-             style="background-color: var(--cinema-light);">
+        <div class="mb-3">
 
-          <p class="fw-bold mb-3">
-            <%= shout.body %>
-          </p>
+          <%= link_to shout.body,
+              movie_path(shout.movie),
+              class: "lobby-shout-bubble d-inline-block fw-bold text-dark text-decoration-none px-3 py-2 mb-3" %>
 
-          <div class="d-flex flex-wrap align-items-center gap-3 small">
+          <div class="d-flex align-items-center gap-3 small">
 
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 small"
+                style="min-width: 0;">
+
               <% if authenticated_user? %>
-                <%= link_to user_path(shout.user), class: "text-decoration-none" do %>
+
+                <%= link_to user_path(shout.user),
+                    class: "text-decoration-none flex-shrink-0" do %>
+
                   <%= image_tag(
                         shout.user.avatar.presence || "no_image.png",
-                        width: 36,
-                        height: 36,
+                        width: 32,
+                        height: 32,
                         class: "rounded-circle border border-dark",
                         style: "object-fit: cover;"
                       ) %>
+
                 <% end %>
 
                 <%= link_to shout.user.name,
                     user_path(shout.user),
-                    class: "text-dark text-decoration-none" %>
+                    class: "text-dark text-decoration-none flex-shrink-0" %>
+
               <% else %>
+
                 <%= image_tag(
                       shout.user.avatar.presence || "no_image.png",
-                      width: 36,
-                      height: 36,
-                      class: "rounded-circle border border-dark",
+                      width: 32,
+                      height: 32,
+                      class: "rounded-circle border border-dark flex-shrink-0",
                       style: "object-fit: cover;"
                     ) %>
 
-                <span><%= shout.user.name %></span>
-              <% end %>
-            </div>
+                <span class="flex-shrink-0">
+                  <%= shout.user.name %>
+                </span>
 
-            <%= link_to shout.movie.title,
-                movie_path(shout.movie),
-                class: "text-dark text-decoration-none" %>
-            
-            <% if authenticated_user? %>
-              <% if shout.liked_by?(Current.user) %>
-                <%= button_to "♥ #{shout.shout_likes.count}",
-                    shout_shout_like_path(shout),
-                    method: :delete,
-                    params: { from: "lobby" },
-                    class: "btn btn-sm border-0 p-0 text-danger" %>
-              <% else %>
-                <%= button_to "♡ #{shout.shout_likes.count}",
-                    shout_shout_like_path(shout),
-                    method: :post,
-                    params: { from: "lobby" },
-                    class: "btn btn-sm border-0 p-0 text-dark" %>
               <% end %>
-            <% else %>
-              <span>♡ <%= shout.shout_likes.count %></span>
-            <% end %>
+
+              <span class="text-secondary">／</span>
+
+              <%= link_to shout.movie.title,
+                  movie_path(shout.movie),
+                  class: "text-dark text-decoration-none text-truncate" %>
+
+              <div class="flex-shrink-0 ms-1">
+
+                <% if authenticated_user? %>
+
+                  <% if shout.liked_by?(Current.user) %>
+                    <%= button_to "♥ #{shout.shout_likes.count}",
+                        shout_shout_like_path(shout),
+                        method: :delete,
+                        params: { from: "lobby" },
+                        class: "btn btn-sm border-0 p-0 text-danger" %>
+                  <% else %>
+                    <%= button_to "♡ #{shout.shout_likes.count}",
+                        shout_shout_like_path(shout),
+                        method: :post,
+                        params: { from: "lobby" },
+                        class: "btn btn-sm border-0 p-0 text-dark" %>
+                  <% end %>
+
+                <% else %>
+
+                  <span>
+                    ♡ <%= shout.shout_likes.count %>
+                  </span>
+
+                <% end %>
+
+              </div>
+
+            </div>
 
           </div>
 
@@ -75,6 +98,8 @@
 
 <% else %>
 
-  <p class="small mb-0">まだ表示できるShoutはありません。</p>
+  <p class="small mb-0">
+    まだ表示できるShoutはありません。
+  </p>
 
 <% end %>

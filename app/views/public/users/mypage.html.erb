@@ -9,8 +9,11 @@
         MY PAGE
       </h1>
 
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 border-bottom border-dark pb-4 mb-5">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4 mb-4">
+
+        <!-- 左：プロフィール -->
         <div class="d-flex align-items-center gap-3">
+
           <%= image_tag(
                 @user.avatar.presence || "no_image.png",
                 width: 100,
@@ -20,21 +23,32 @@
               ) %>
 
           <div>
-            <h2 class="fs-2 fw-bold mb-2"><%= @user.name %></h2>
-            <p class="mb-0"><%= @user.email_address %></p>
+            <h2 class="fs-2 fw-bold mb-1">
+              <%= @user.name %>
+            </h2>
+
+            <p class="mb-3">
+              <%= @user.email_address %>
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+
+              <%= link_to "VIEW PROFILE",
+                  user_path(@user),
+                  class: "btn btn-sm btn-outline-dark rounded-0 px-3" %>
+
+              <%= link_to "EDIT PROFILE",
+                  edit_user_path(@user),
+                  class: "btn btn-sm btn-outline-dark rounded-0 px-3" %>
+
+            </div>
           </div>
+
         </div>
 
-        <div class="d-flex gap-2">
-          <%= link_to "VIEW PROFILE",
-              user_path(@user),
-              class: "btn btn-outline-dark rounded-0 px-3 py-2" %>
+        <!-- 右：フォロー -->
+        <div class="d-flex align-items-center gap-4">
 
-          <%= link_to "EDIT PROFILE",
-              edit_user_path(@user),
-              class: "btn btn-outline-dark rounded-0 px-3 py-2" %>
-        </div>
-        <div class="d-flex gap-4 mt-3">
           <%= link_to follows_user_path(@user),
               class: "text-dark text-decoration-none" do %>
             <span class="fw-bold"><%= @user.followings.count %></span>
@@ -46,8 +60,12 @@
             <span class="fw-bold"><%= @user.followers.count %></span>
             <span class="small"> FOLLOWERS</span>
           <% end %>
+
         </div>
+
       </div>
+
+      <div class="border-top border-dark mb-5"></div>
 
       <div class="p-4" style="background-color: var(--cinema-light);">
         <ul class="nav nav-underline gap-4 mb-4">

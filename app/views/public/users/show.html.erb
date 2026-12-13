@@ -3,85 +3,113 @@
 <section class="w-100 py-5" style="background-color: var(--cinema-bg);">
   <div class="container">
 
-    <p class="small mb-2">USER</p>
+    <!-- USER PROFILE -->
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4 mb-4">
 
-    <div class="d-flex align-items-center gap-3 mb-5">
-      <%= image_tag(
-            @user.avatar.presence || "no_image.png",
-            width: 100,
-            height: 100,
-            class: "rounded-circle",
-            style: "object-fit: cover;"
-          ) %>
+      <div class="d-flex align-items-center gap-3">
 
-      <h1 class="fs-2 fw-bold mb-0" style="color: var(--cinema-accent);">
-        <%= @user.name %>
-      </h1>
-    </div>
+        <%= image_tag(
+              @user.avatar.presence || "no_image.png",
+              width: 100,
+              height: 100,
+              class: "rounded-circle",
+              style: "object-fit: cover;"
+            ) %>
 
-    <div class="d-flex align-items-center gap-4 mb-4">
+        <div>
 
-      <%= link_to follows_user_path(@user),
-          class: "text-dark text-decoration-none" do %>
-        <span class="fw-bold"><%= @user.followings.count %></span>
-        <span class="small"> FOLLOWING</span>
-      <% end %>
+          <div class="d-flex flex-wrap align-items-center gap-3">
 
-      <%= link_to follows_user_path(@user),
-          class: "text-dark text-decoration-none" do %>
-        <span class="fw-bold"><%= @user.followers.count %></span>
-        <span class="small"> FOLLOWERS</span>
-      <% end %>
+            <h1 class="fs-2 fw-bold mb-0"
+                style="color: var(--cinema-accent);">
+              <%= @user.name %>
+            </h1>
 
-      <% if Current.user != @user %>
-        <% if Current.user.following?(@user) %>
-          <%= button_to "FOLLOWING",
-              user_relationship_path(@user),
-              method: :delete,
-              class: "btn btn-sm btn-dark rounded-0 px-4" %>
-        <% else %>
-          <%= button_to "FOLLOW",
-              user_relationship_path(@user),
-              method: :post,
-              class: "btn btn-sm btn-outline-dark rounded-0 px-4" %>
-        <% end %>
-      <% end %>
+            <% if Current.user != @user %>
 
-    </div>
+              <% if Current.user.following?(@user) %>
+                <%= button_to "FOLLOWING",
+                    user_relationship_path(@user),
+                    method: :delete,
+                    class: "btn btn-sm btn-dark rounded-0 px-4" %>
+              <% else %>
+                <%= button_to "FOLLOW",
+                    user_relationship_path(@user),
+                    method: :post,
+                    class: "btn btn-sm btn-outline-dark rounded-0 px-4" %>
+              <% end %>
 
-    <div class="border-top border-dark py-4">
-
-      <h2 class="fs-3 fw-bold mb-4">RECENT SHOUTS</h2>
-
-      <% if @shouts.any? %>
-        <% @shouts.each do |shout| %>
-          <div class="border-bottom border-dark py-3">
-
-            <div class="d-flex align-items-center gap-3 mb-2">
-              <%= link_to shout.movie.title, movie_path(shout.movie),
-                  class: "fw-bold text-dark text-decoration-none" %>
-
-              <span class="small">
-                <%= shout.created_at.strftime("%Y.%m.%d") %>
-              </span>
-            </div>
-
-            <p class="mb-0 ms-2"><%= shout.body %></p>
+            <% end %>
 
           </div>
+
+        </div>
+
+      </div>
+
+      <div class="d-flex align-items-center gap-4">
+
+        <%= link_to follows_user_path(@user),
+            class: "text-dark text-decoration-none" do %>
+          <span class="fw-bold fs-5"><%= @user.followings.count %></span>
+          <span class="small"> FOLLOWING</span>
         <% end %>
+
+        <%= link_to follows_user_path(@user),
+            class: "text-dark text-decoration-none" do %>
+          <span class="fw-bold fs-5"><%= @user.followers.count %></span>
+          <span class="small"> FOLLOWERS</span>
+        <% end %>
+
+      </div>
+
+    </div>
+
+    <div class="border-top border-dark pt-4">
+
+      <h2 class="fs-3 fw-bold mb-4">
+        RECENT SHOUTS
+      </h2>
+
+      <% if @shouts.any? %>
+
+        <div class="row g-4 mx-auto" style="max-width: 1000px;">
+
+          <% @shouts.each do |shout| %>
+
+            <div class="col-12 col-md-6">
+
+              <%= link_to shout.body,
+                  movie_path(shout.movie),
+                  class: "lobby-shout-bubble d-inline-block fw-bold text-dark text-decoration-none px-3 py-2 mb-2" %>
+
+              <div class="d-flex align-items-center gap-2 small">
+
+                <%= link_to shout.movie.title,
+                    movie_path(shout.movie),
+                    class: "text-dark text-decoration-none text-truncate" %>
+
+                <span class="text-secondary">
+                  <%= shout.created_at.strftime("%Y.%m.%d") %>
+                </span>
+
+              </div>
+
+            </div>
+
+          <% end %>
+
+        </div>
+
       <% else %>
-        <p>まだShoutはありません。</p>
+
+        <p class="mb-0">
+          まだShoutはありません。
+        </p>
+
       <% end %>
 
     </div>
-
-    <%# 観る予定機能実装後に表示
-    <div class="border-bottom border-dark py-4">
-      <h2 class="fs-3 fw-bold mb-3">WATCH LIST</h2>
-      <p class="mb-0">観る予定の映画はまだありません。</p>
-    </div>
-    %>
 
   </div>
 </section>

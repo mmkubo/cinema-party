@@ -93,6 +93,13 @@
   color: var(--cinema-light);
 }
 
+/* Lobby */
+
+.lobby-shout-bubble {
+  background-color: var(--cinema-light);
+  border-radius: 20px 20px 20px 4px;
+}
+
 /* Movie */
 
 .movie-tabs {
@@ -165,6 +172,12 @@
   background-color: var(--cinema-accent);
   border-color: var(--cinema-accent);
   color: var(--cinema-light);
+}
+
+/* MyPage */
+
+.mypage-shout-bubble {
+  background-color: #fff;
 }
 
 
