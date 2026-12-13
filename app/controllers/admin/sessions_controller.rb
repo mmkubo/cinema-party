@@ -9,7 +9,7 @@ class Admin::SessionsController < Admin::ApplicationController
 
     if admin
       session[:admin_id] = admin.id
-      redirect_to admin_users_path
+      redirect_to admin_root_path
     else
       redirect_to admin_new_session_path,
                   alert: "メールアドレスまたはパスワードが正しくありません。"
