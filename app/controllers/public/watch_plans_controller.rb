@@ -20,7 +20,7 @@ class Public::WatchPlansController < Public::ApplicationController
 
     watch_plan&.destroy
 
-    redirect_to movie_path(movie)
+    redirect_back fallback_location: movie_path(movie)
   end
 
   private

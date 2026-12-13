@@ -50,6 +50,21 @@
           class: "btn btn-sm btn-outline-dark rounded-0" %>
     <% end %>
 
+    <%= form_with url: movie_watch_plan_path(movie),
+          method: :post,
+          scope: :watch_plan,
+          class: "d-flex align-items-center gap-2" do |form| %>
+
+      <%= form.date_field :watch_date,
+          min: Date.current,
+          required: true,
+          class: "form-control form-control-sm rounded-0 border-dark" %>
+
+      <%= form.submit "追加",
+          class: "btn btn-sm btn-outline-dark rounded-0" %>
+
+    <% end %>
+
   <% end %>
 
   <span class="small ms-2">
