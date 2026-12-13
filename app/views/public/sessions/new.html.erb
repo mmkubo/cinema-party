@@ -14,28 +14,27 @@
 
         <%= form_with url: session_path do |form| %>
           <div class="mb-4">
+            <%= form.label :email_address, "EMAIL", class: "form-label small fw-bold" %>
 
-            <%= form.label :email_address, "EMAIL",class: "form-label small fw-bold" %>
-
-            <%= form.email_field :email_address, autofocus: true, 
-                autocomplete: "username", placeholder: "Enter your email address", 
+            <%= form.email_field :email_address,
+                autofocus: true,
+                autocomplete: "username",
+                placeholder: "Enter your email address",
                 value: params[:email_address],
                 class: "form-control rounded-0 border-dark py-3" %>
-
           </div>
+
           <div class="mb-3">
+            <%= form.label :password, "PASSWORD", class: "form-label small fw-bold" %>
 
-            <%= form.label :password, "PASSWORD",class: "form-label small fw-bold" %>
-
-            <%= form.password_field :password, autocomplete: "current-password", 
-                placeholder: "Enter your password", maxlength: 72, 
+            <%= form.password_field :password,
+                autocomplete: "current-password",
+                placeholder: "Enter your password",
+                maxlength: 72,
                 class: "form-control rounded-0 border-dark py-3" %>
-
           </div>
-          
-          <%# ----パスワード再設定機能は要検討---- %>
-          
-          <div class="d-flex flex-wrap align-items-center gap-4">
+
+          <div class="d-flex flex-wrap align-items-center gap-4 mt-4">
             <%= form.submit "LOG IN",
                 class: "btn rounded-0 border-dark px-5 py-2",
                 style: "background-color: var(--cinema-accent); color: var(--cinema-light);" %>
@@ -45,9 +44,15 @@
           </div>
         <% end %>
 
+        <div class="mt-4">
+          <%= button_to "GUEST LOG IN",
+              guest_session_path,
+              method: :post,
+              class: "btn btn-outline-dark rounded-0 w-100" %>
+        </div>
+
       </div>
     </div>
 
   </div>
 </section>
-

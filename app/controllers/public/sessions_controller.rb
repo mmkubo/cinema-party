@@ -1,5 +1,5 @@
 class Public::SessionsController < Public::ApplicationController
-  allow_unauthenticated_access only: %i[new create]
+  allow_unauthenticated_access only: %i[new create guest_login]
 
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_url, alert: "Try again later." }
 
@@ -21,6 +21,13 @@ class Public::SessionsController < Public::ApplicationController
     else
       redirect_to new_session_path, alert: "メールアドレスまたはパスワードが正しくありません。"
     end
+  end
+
+  def guest_login
+    user = User.guest
+
+    start_new_session_for user
+    redirect_to user_path(user), notice: "ゲストユーザーとしてログインしました。"
   end
 
   def destroy
