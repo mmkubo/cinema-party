@@ -11,20 +11,22 @@
 
       <!-- 今日見る映画 -->
       <div class="mb-5">
-        <h2 class="fs-4 fw-bold mb-4">WATCHING TODAY</h2>
+        <h2 class="fs-4 fw-bold mb-2">WATCHING TODAY</h2>
+        <p class="small mb-4">今日、みんなが観る予定の映画</p>
 
         <%= render "lobby_movies",
             movies: @today_movies,
             counts: @today_counts %>
       </div>
 
-      <!-- 明日見る映画 -->
+      <!-- 今後見る映画 -->
       <div class="mb-5">
-        <h2 class="fs-4 fw-bold mb-4">WATCHING TOMORROW</h2>
+        <h2 class="fs-4 fw-bold mb-2">UPCOMING</h2>
+        <p class="small mb-4">これから、みんなが観る予定の映画</p>
 
         <%= render "lobby_movies",
-            movies: @tomorrow_movies,
-            counts: @tomorrow_counts %>
+            movies: @upcoming_movies,
+            counts: @upcoming_counts %>
       </div>
 
       <!-- Shout -->
