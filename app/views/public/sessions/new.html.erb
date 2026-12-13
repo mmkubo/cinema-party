@@ -45,10 +45,12 @@
         <% end %>
 
         <div class="mt-4">
-          <%= button_to "GUEST LOG IN",
-              guest_session_path,
-              method: :post,
-              class: "btn btn-outline-dark rounded-0 w-100" %>
+          <%= form_with url: guest_session_path,
+                        method: :post,
+                        data: { turbo: false } do |form| %>
+            <%= form.submit "GUEST LOG IN",
+                class: "btn btn-outline-dark rounded-0 w-100" %>
+          <% end %>
         </div>
 
       </div>
